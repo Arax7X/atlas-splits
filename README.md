@@ -1,5 +1,7 @@
 # Atlas Splits
 
+![Web CI](https://github.com/Arax7X/atlas-splits/actions/workflows/node.yml/badge.svg)
+
 Atlas Splits is an original Next.js match and split dashboard backed by a simple JSON data file.
 
 ## Structure
