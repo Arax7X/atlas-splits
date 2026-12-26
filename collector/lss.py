@@ -95,7 +95,7 @@ def parse_lss(source: str | bytes | Path) -> Category:
         source = source.read_bytes()
     try:
         root = ET.fromstring(source)
-    except ET.ParseError as error:
+    except (ET.ParseError, LookupError, ValueError) as error:
         raise LssError(f"Not valid XML: {error}") from None
     if root.tag != "Run":
         raise LssError("Not a LiveSplit file: the root element should be <Run>.")

@@ -142,5 +142,11 @@ class Cli(unittest.TestCase):
         self.assertEqual(collect.fmt(None), "—")
 
 
+class BadEncoding(unittest.TestCase):
+    def test_unknown_encoding_is_a_readable_error(self):
+        with self.assertRaises(LssError):
+            parse_lss(b'<?xml version="1.0" encoding="x-bad"?><Run/>')
+
+
 if __name__ == "__main__":
     unittest.main()
