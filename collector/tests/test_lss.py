@@ -1,0 +1,146 @@
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from lss import LssError, merge, parse_lss, parse_time  # noqa: E402
+import collect  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[2]
+
+SMALL = """<?xml version="1.0" encoding="UTF-8"?>
+<Run version="1.7.0">
+  <GameName>Test Game</GameName>
+  <CategoryName>Any%</CategoryName>
+  <AttemptHistory>
+    <Attempt id="1" started="12/01/2026 19:02:11" ended="12/01/2026 19:05:20"><RealTime>00:03:05.5000000</RealTime></Attempt>
+    <Attempt id="2" started="12/02/2026 20:00:00" ended="12/02/2026 20:01:00" />
+    <Attempt id="3" started="12/03/2026 21:00:00" ended="12/03/2026 21:03:00"><RealTime>00:03:00.2500000</RealTime></Attempt>
+  </AttemptHistory>
+  <Segments>
+    <Segment>
+      <Name>Start &amp; Woods</Name>
+      <SegmentHistory>
+        <Time id="-4"><RealTime>00:00:59.0000000</RealTime></Time>
+        <Time id="1"><RealTime>00:01:00.5000000</RealTime></Time>
+        <Time id="2"><RealTime>00:01:02.0000000</RealTime></Time>
+        <Time id="3"><RealTime>00:00:58.2500000</RealTime></Time>
+      </SegmentHistory>
+    </Segment>
+    <Segment>
+      <Name>Castle</Name>
+      <SegmentHistory>
+        <Time id="1"><RealTime>00:02:05.0000000</RealTime></Time>
+        <Time id="2" />
+        <Time id="3"><RealTime>00:02:02.0000000</RealTime></Time>
+      </SegmentHistory>
+    </Segment>
+  </Segments>
+</Run>
+"""
+
+
+class ParseTime(unittest.TestCase):
+    def test_formats(self):
+        self.assertEqual(parse_time("00:03:02.4300000"), 182.43)
+        self.assertEqual(parse_time("1:02:03"), 3723)
+        self.assertEqual(parse_time("1.02:00:00"), 93600)
+        self.assertEqual(parse_time("-00:00:01.5"), -1.5)
+        self.assertIsNone(parse_time(""))
+        self.assertIsNone(parse_time(None))
+
+    def test_rejects_garbage(self):
+        with self.assertRaises(LssError):
+            parse_time("three minutes")
+
+
+class ParseLss(unittest.TestCase):
+    def setUp(self):
+        self.cat = parse_lss(SMALL)
+
+    def test_names(self):
+        self.assertEqual(self.cat.game, "Test Game")
+        self.assertEqual(self.cat.category, "Any%")
+        self.assertEqual(self.cat.segments, ["Start & Woods", "Castle"])
+        self.assertEqual(self.cat.key, "Test Game — Any%")
+
+    def test_attempts(self):
+        a1, a2, a3 = self.cat.attempts
+        self.assertEqual((a1.id, a1.started, a1.time, a1.finished), (1, "2026-12-01T19:02:11Z", 185.5, True))
+        self.assertEqual(a1.segments, [60.5, 125.0])
+        self.assertFalse(a2.finished)
+        self.assertEqual(a2.segments, [62.0], "a reset keeps only the segments it reached")
+        self.assertEqual(a3.segments, [58.25, 122.0])
+
+    def test_ignores_imported_history(self):
+        # id -4 belongs to no attempt and must not show up anywhere
+        self.assertNotIn(59.0, [t for a in self.cat.attempts for t in a.segments])
+
+    def test_to_dict_is_json(self):
+        data = json.loads(json.dumps(self.cat.to_dict()))
+        self.assertEqual(data["attempts"][1], {"id": 2, "started": "2026-12-02T20:00:00Z", "finished": False, "time": None, "segments": [62.0]})
+
+    def test_bad_files(self):
+        for text, message in [
+            ("not xml", "Not valid XML"),
+            ("<Splits/>", "root element"),
+            ("<Run><GameName>x</GameName></Run>", "no segments"),
+        ]:
+            with self.subTest(text=text), self.assertRaisesRegex(LssError, message):
+                parse_lss(text)
+
+    def test_examples_parse(self):
+        for path in sorted((ROOT / "examples").glob("*.lss")):
+            with self.subTest(path=path.name):
+                cat = parse_lss(path)
+                self.assertGreater(len(cat.attempts), 10)
+                for a in cat.attempts:
+                    if a.finished:
+                        self.assertEqual(len(a.segments), len(cat.segments))
+                        self.assertAlmostEqual(sum(a.segments), a.time, delta=0.05)
+
+
+class Merge(unittest.TestCase):
+    def test_replaces_same_category_and_sorts(self):
+        cat = parse_lss(SMALL)
+        existing = [{"game": "Zeta", "category": "100%", "segments": [], "attempts": []},
+                    {"game": "Test Game", "category": "Any%", "segments": ["old"], "attempts": []}]
+        out = merge(existing, cat)
+        self.assertEqual([c["game"] for c in out], ["Test Game", "Zeta"])
+        self.assertEqual(out[0]["segments"], ["Start & Woods", "Castle"])
+
+
+class Cli(unittest.TestCase):
+    def test_import_and_list(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            lss = Path(tmp, "run.lss")
+            lss.write_text(SMALL, encoding="utf-8")
+            data = Path(tmp, "runs.json")
+            self.assertEqual(collect.main(["--data", str(data), "import", str(lss)]), 0)
+            stored = json.loads(data.read_text())
+            self.assertEqual(len(stored), 1)
+            self.assertEqual(len(stored[0]["attempts"]), 3)
+            # importing again replaces instead of duplicating
+            collect.main(["--data", str(data), "import", str(lss)])
+            self.assertEqual(len(json.loads(data.read_text())), 1)
+            self.assertEqual(collect.main(["--data", str(data), "list"]), 0)
+
+    def test_bad_file_fails_without_touching_data(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            bad = Path(tmp, "bad.lss")
+            bad.write_text("nope", encoding="utf-8")
+            data = Path(tmp, "runs.json")
+            self.assertEqual(collect.main(["--data", str(data), "import", str(bad)]), 1)
+            self.assertFalse(data.exists())
+
+    def test_format(self):
+        self.assertEqual(collect.fmt(185.5), "3:05.50")
+        self.assertEqual(collect.fmt(3725.25), "1:02:05.25")
+        self.assertEqual(collect.fmt(None), "—")
+
+
+if __name__ == "__main__":
+    unittest.main()
