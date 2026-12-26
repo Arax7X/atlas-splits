@@ -1,0 +1,88 @@
+#!/usr/bin/env python3
+"""Import LiveSplit .lss files into data/runs.json for the dashboard.
+
+    python3 collector/collect.py import my-splits.lss [more.lss ...]
+    python3 collector/collect.py list
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from lss import LssError, merge, parse_lss  # noqa: E402
+
+DEFAULT_DATA = Path(__file__).resolve().parents[1] / "data" / "runs.json"
+
+
+def load(path: Path) -> list[dict]:
+    if not path.exists():
+        return []
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(data, list):
+        raise SystemExit(f"{path} should contain a list of categories.")
+    return data
+
+
+def save(path: Path, data: list[dict]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+
+
+def fmt(seconds: float | None) -> str:
+    if seconds is None:
+        return "—"
+    m, s = divmod(seconds, 60)
+    h, m = divmod(int(m), 60)
+    return f"{h}:{m:02d}:{s:05.2f}" if h else f"{m}:{s:05.2f}"
+
+
+def cmd_import(args: argparse.Namespace) -> int:
+    data = load(args.data)
+    failed = 0
+    for file in args.files:
+        try:
+            category = parse_lss(Path(file))
+        except (OSError, LssError) as error:
+            print(f"✗ {file}: {error}", file=sys.stderr)
+            failed += 1
+            continue
+        data = merge(data, category)
+        finished = [a for a in category.attempts if a.finished]
+        best = min((a.time for a in finished), default=None)
+        print(f"✓ {category.key}: {len(category.attempts)} attempts, {len(finished)} finished, best {fmt(best)}")
+    if len(args.files) > failed:
+        save(args.data, data)
+    return 1 if failed else 0
+
+
+def cmd_list(args: argparse.Namespace) -> int:
+    data = load(args.data)
+    if not data:
+        print("No categories yet. Import a .lss file first.")
+        return 0
+    for c in data:
+        finished = [a["time"] for a in c["attempts"] if a["finished"]]
+        print(f"{c['game']} — {c['category']}: {len(c['attempts'])} attempts, best {fmt(min(finished, default=None))}")
+    return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Import LiveSplit splits for Atlas Splits.")
+    parser.add_argument("--data", type=Path, default=DEFAULT_DATA, help="data file (default: data/runs.json)")
+    sub = parser.add_subparsers(dest="command", required=True)
+    p_import = sub.add_parser("import", help="import one or more .lss files")
+    p_import.add_argument("files", nargs="+")
+    p_import.set_defaults(func=cmd_import)
+    p_list = sub.add_parser("list", help="show what's in the data file")
+    p_list.set_defaults(func=cmd_list)
+    args = parser.parse_args(argv)
+    return args.func(args)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
