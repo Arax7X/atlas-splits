@@ -1,0 +1,100 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import Dashboard from "../components/Dashboard.jsx";
+
+afterEach(cleanup);
+
+const anyPct = {
+  game: "Test Game",
+  category: "Any%",
+  segments: ["Woods", "Castle", "Boss"],
+  attempts: [
+    { id: 1, started: "2026-12-01T19:00:00Z", finished: true, time: 100, segments: [30, 40, 30] },
+    { id: 2, started: "2026-12-02T19:00:00Z", finished: false, time: null, segments: [28] },
+    { id: 3, started: "2026-12-03T19:00:00Z", finished: true, time: 95, segments: [31, 36, 28] },
+    { id: 4, started: "2026-12-04T19:00:00Z", finished: false, time: null, segments: [] },
+    { id: 5, started: "2026-12-05T19:00:00Z", finished: true, time: 97, segments: [29, 38, 30] },
+  ],
+};
+const glitchless = { game: "Test Game", category: "Glitchless", segments: ["Only"], attempts: [{ id: 1, started: null, finished: true, time: 200, segments: [200] }] };
+
+const setup = (categories = [anyPct, glitchless]) => ({ user: userEvent.setup(), ...render(<Dashboard categories={categories} />) });
+const metric = (label) => within(document.querySelector(".metrics")).getByText(label).parentElement;
+
+describe("Dashboard", () => {
+  it("shows the key numbers for the first category", () => {
+    setup();
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Any%");
+    expect(within(metric("Personal best")).getByText("1:35.00")).toBeTruthy();
+    expect(within(metric("Personal best")).getByText("Attempt #3")).toBeTruthy();
+    expect(within(metric("Sum of best")).getByText("1:32.00")).toBeTruthy();
+    expect(within(metric("Sum of best")).getByText("0:03.00 possible time save")).toBeTruthy();
+    expect(within(metric("Finished")).getByText("60%")).toBeTruthy();
+  });
+
+  it("lists recent attempts with resets and the gap to PB", () => {
+    setup();
+    const rows = screen.getAllByRole("row").slice(1);
+    expect(rows[0].textContent).toContain("#5");
+    expect(rows[0].textContent).toContain("+0:02.00");
+    expect(within(rows[1]).getByText("Reset at Woods")).toBeTruthy();
+    expect(within(rows[2]).getByText("PB")).toBeTruthy();
+    expect(within(rows[3]).getByText("Reset at Castle")).toBeTruthy();
+  });
+
+  it("shows a tooltip when hovering the chart", () => {
+    setup();
+    const hit = screen.getByTestId("chart-hit");
+    hit.getBoundingClientRect = () => ({ left: 0, width: 720, top: 0, height: 260 });
+    fireEvent.mouseMove(hit, { clientX: 370, clientY: 100 });
+    const tip = screen.getByRole("status");
+    expect(tip.textContent).toContain("1:35.00");
+    expect(tip.textContent).toContain("New personal best");
+    fireEvent.mouseLeave(hit);
+    expect(screen.queryByRole("status")).toBeNull();
+  });
+
+  it("filters the attempts view", async () => {
+    const { user } = setup();
+    await user.click(screen.getByRole("button", { name: "Attempts" }));
+    expect(screen.getAllByRole("row")).toHaveLength(6);
+    await user.click(screen.getByRole("button", { name: "Resets" }));
+    expect(screen.getAllByRole("row")).toHaveLength(3);
+    await user.click(screen.getByRole("button", { name: "Finished" }));
+    expect(screen.getAllByRole("row")).toHaveLength(4);
+  });
+
+  it("shows segment time saves and resets", async () => {
+    const { user } = setup();
+    await user.click(screen.getByRole("button", { name: "Segments" }));
+    const woods = screen.getByRole("row", { name: /Woods/ });
+    expect(woods.textContent).toContain("0:28.00");
+    expect(woods.textContent).toContain("1 (20%)");
+  });
+
+  it("switches category", async () => {
+    const { user } = setup();
+    await user.selectOptions(screen.getByLabelText("Category"), "1");
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Glitchless");
+    expect(screen.getByText("Finish at least two runs to see progress.")).toBeTruthy();
+  });
+
+  it("exports the category as CSV", async () => {
+    const blobs = [];
+    URL.createObjectURL = vi.fn((b) => { blobs.push(b); return "blob:x"; });
+    URL.revokeObjectURL = vi.fn();
+    const click = vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => {});
+    const { user } = setup();
+    await user.click(screen.getByRole("button", { name: "Export CSV" }));
+    expect(click.mock.contexts[0].download).toBe("test-game-any.csv");
+    const text = await new Promise((r) => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsText(blobs[0]); });
+    expect(text.split("\n")[0]).toContain("Woods (s)");
+    click.mockRestore();
+  });
+
+  it("explains how to import when there's no data", () => {
+    setup([]);
+    expect(screen.getByRole("heading", { name: "No runs yet" })).toBeTruthy();
+  });
+});
