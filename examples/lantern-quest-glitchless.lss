@@ -1,0 +1,1096 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Run version="1.7.0">
+  <GameIcon />
+  <GameName>Lantern Quest (sample)</GameName>
+  <CategoryName>Glitchless</CategoryName>
+  <Offset>00:00:00</Offset>
+  <AttemptCount>38</AttemptCount>
+  <AttemptHistory>
+    <Attempt id="1" started="10/25/2026 08:39:59" isStartedSynced="True" ended="10/25/2026 08:44:44" isEndedSynced="True" />
+    <Attempt id="2" started="10/25/2026 23:39:24" isStartedSynced="True" ended="10/25/2026 23:44:28" isEndedSynced="True">
+      <RealTime>00:04:58.9849802</RealTime>
+    </Attempt>
+    <Attempt id="3" started="10/26/2026 12:47:04" isStartedSynced="True" ended="10/26/2026 12:52:15" isEndedSynced="True">
+      <RealTime>00:05:05.6205145</RealTime>
+    </Attempt>
+    <Attempt id="4" started="10/26/2026 20:41:04" isStartedSynced="True" ended="10/26/2026 20:46:06" isEndedSynced="True">
+      <RealTime>00:04:56.7450530</RealTime>
+    </Attempt>
+    <Attempt id="5" started="10/27/2026 19:23:18" isStartedSynced="True" ended="10/27/2026 19:28:15" isEndedSynced="True">
+      <RealTime>00:04:52.3668587</RealTime>
+    </Attempt>
+    <Attempt id="6" started="10/28/2026 09:52:05" isStartedSynced="True" ended="10/28/2026 09:54:39" isEndedSynced="True" />
+    <Attempt id="7" started="10/28/2026 12:22:09" isStartedSynced="True" ended="10/28/2026 12:22:51" isEndedSynced="True" />
+    <Attempt id="8" started="10/29/2026 08:10:56" isStartedSynced="True" ended="10/29/2026 08:15:58" isEndedSynced="True">
+      <RealTime>00:04:56.5195675</RealTime>
+    </Attempt>
+    <Attempt id="9" started="10/30/2026 10:48:59" isStartedSynced="True" ended="10/30/2026 10:54:02" isEndedSynced="True">
+      <RealTime>00:04:57.4016795</RealTime>
+    </Attempt>
+    <Attempt id="10" started="10/30/2026 18:22:29" isStartedSynced="True" ended="10/30/2026 18:27:34" isEndedSynced="True">
+      <RealTime>00:05:00.6237620</RealTime>
+    </Attempt>
+    <Attempt id="11" started="10/30/2026 21:32:11" isStartedSynced="True" ended="10/30/2026 21:36:09" isEndedSynced="True" />
+    <Attempt id="12" started="10/31/2026 12:45:28" isStartedSynced="True" ended="10/31/2026 12:50:25" isEndedSynced="True">
+      <RealTime>00:04:52.1816119</RealTime>
+    </Attempt>
+    <Attempt id="13" started="11/01/2026 13:40:18" isStartedSynced="True" ended="11/01/2026 13:45:27" isEndedSynced="True">
+      <RealTime>00:05:04.4722486</RealTime>
+    </Attempt>
+    <Attempt id="14" started="11/02/2026 15:11:27" isStartedSynced="True" ended="11/02/2026 15:16:31" isEndedSynced="True">
+      <RealTime>00:04:59.2107017</RealTime>
+    </Attempt>
+    <Attempt id="15" started="11/03/2026 07:38:22" isStartedSynced="True" ended="11/03/2026 07:43:19" isEndedSynced="True">
+      <RealTime>00:04:52.6327872</RealTime>
+    </Attempt>
+    <Attempt id="16" started="11/03/2026 19:35:21" isStartedSynced="True" ended="11/03/2026 19:40:09" isEndedSynced="True">
+      <RealTime>00:04:43.1181512</RealTime>
+    </Attempt>
+    <Attempt id="17" started="11/04/2026 03:41:50" isStartedSynced="True" ended="11/04/2026 03:46:48" isEndedSynced="True">
+      <RealTime>00:04:53.1371193</RealTime>
+    </Attempt>
+    <Attempt id="18" started="11/04/2026 20:06:44" isStartedSynced="True" ended="11/04/2026 20:11:48" isEndedSynced="True">
+      <RealTime>00:04:59.3741602</RealTime>
+    </Attempt>
+    <Attempt id="19" started="11/05/2026 20:33:36" isStartedSynced="True" ended="11/05/2026 20:37:55" isEndedSynced="True" />
+    <Attempt id="20" started="11/06/2026 08:31:04" isStartedSynced="True" ended="11/06/2026 08:33:55" isEndedSynced="True" />
+    <Attempt id="21" started="11/07/2026 03:44:56" isStartedSynced="True" ended="11/07/2026 03:49:47" isEndedSynced="True">
+      <RealTime>00:04:46.0143083</RealTime>
+    </Attempt>
+    <Attempt id="22" started="11/07/2026 17:31:43" isStartedSynced="True" ended="11/07/2026 17:33:33" isEndedSynced="True" />
+    <Attempt id="23" started="11/08/2026 02:23:21" isStartedSynced="True" ended="11/08/2026 02:23:26" isEndedSynced="True" />
+    <Attempt id="24" started="11/08/2026 08:46:25" isStartedSynced="True" ended="11/08/2026 08:51:02" isEndedSynced="True">
+      <RealTime>00:04:31.8858433</RealTime>
+    </Attempt>
+    <Attempt id="25" started="11/08/2026 23:10:26" isStartedSynced="True" ended="11/08/2026 23:15:07" isEndedSynced="True">
+      <RealTime>00:04:35.7234683</RealTime>
+    </Attempt>
+    <Attempt id="26" started="11/09/2026 02:16:48" isStartedSynced="True" ended="11/09/2026 02:21:25" isEndedSynced="True">
+      <RealTime>00:04:31.4051550</RealTime>
+    </Attempt>
+    <Attempt id="27" started="11/09/2026 22:34:57" isStartedSynced="True" ended="11/09/2026 22:39:29" isEndedSynced="True">
+      <RealTime>00:04:27.3033730</RealTime>
+    </Attempt>
+    <Attempt id="28" started="11/10/2026 10:50:30" isStartedSynced="True" ended="11/10/2026 10:55:06" isEndedSynced="True">
+      <RealTime>00:04:31.3217106</RealTime>
+    </Attempt>
+    <Attempt id="29" started="11/11/2026 13:30:24" isStartedSynced="True" ended="11/11/2026 13:35:02" isEndedSynced="True">
+      <RealTime>00:04:32.8401741</RealTime>
+    </Attempt>
+    <Attempt id="30" started="11/12/2026 18:37:06" isStartedSynced="True" ended="11/12/2026 18:41:45" isEndedSynced="True">
+      <RealTime>00:04:34.2247842</RealTime>
+    </Attempt>
+    <Attempt id="31" started="11/13/2026 04:47:42" isStartedSynced="True" ended="11/13/2026 04:52:17" isEndedSynced="True">
+      <RealTime>00:04:29.6873449</RealTime>
+    </Attempt>
+    <Attempt id="32" started="11/14/2026 07:38:34" isStartedSynced="True" ended="11/14/2026 07:43:06" isEndedSynced="True">
+      <RealTime>00:04:26.7696361</RealTime>
+    </Attempt>
+    <Attempt id="33" started="11/15/2026 00:05:39" isStartedSynced="True" ended="11/15/2026 00:06:43" isEndedSynced="True" />
+    <Attempt id="34" started="11/16/2026 01:05:38" isStartedSynced="True" ended="11/16/2026 01:10:11" isEndedSynced="True">
+      <RealTime>00:04:27.4094643</RealTime>
+    </Attempt>
+    <Attempt id="35" started="11/16/2026 23:07:05" isStartedSynced="True" ended="11/16/2026 23:11:37" isEndedSynced="True">
+      <RealTime>00:04:27.2477802</RealTime>
+    </Attempt>
+    <Attempt id="36" started="11/17/2026 21:35:55" isStartedSynced="True" ended="11/17/2026 21:40:23" isEndedSynced="True">
+      <RealTime>00:04:23.0638737</RealTime>
+    </Attempt>
+    <Attempt id="37" started="11/18/2026 10:24:18" isStartedSynced="True" ended="11/18/2026 10:29:03" isEndedSynced="True">
+      <RealTime>00:04:40.2726098</RealTime>
+    </Attempt>
+    <Attempt id="38" started="11/19/2026 08:26:09" isStartedSynced="True" ended="11/19/2026 08:30:35" isEndedSynced="True">
+      <RealTime>00:04:21.3495084</RealTime>
+    </Attempt>
+  </AttemptHistory>
+  <Segments>
+    <Segment>
+      <Name>Lantern Woods</Name>
+      <Icon />
+      <SplitTimes>
+        <SplitTime name="Personal Best" />
+      </SplitTimes>
+      <BestSegmentTime />
+      <SegmentHistory>
+        <Time id="1">
+          <RealTime>00:00:38.6970636</RealTime>
+        </Time>
+        <Time id="2">
+          <RealTime>00:00:38.2317568</RealTime>
+        </Time>
+        <Time id="3">
+          <RealTime>00:00:37.2465719</RealTime>
+        </Time>
+        <Time id="4">
+          <RealTime>00:00:38.0043525</RealTime>
+        </Time>
+        <Time id="5">
+          <RealTime>00:00:35.2671986</RealTime>
+        </Time>
+        <Time id="6">
+          <RealTime>00:00:35.0589946</RealTime>
+        </Time>
+        <Time id="7">
+          <RealTime>00:00:36.9897751</RealTime>
+        </Time>
+        <Time id="8">
+          <RealTime>00:00:36.9698284</RealTime>
+        </Time>
+        <Time id="9">
+          <RealTime>00:00:35.5018486</RealTime>
+        </Time>
+        <Time id="10">
+          <RealTime>00:00:36.9911605</RealTime>
+        </Time>
+        <Time id="11">
+          <RealTime>00:00:35.9442339</RealTime>
+        </Time>
+        <Time id="12">
+          <RealTime>00:00:34.3029368</RealTime>
+        </Time>
+        <Time id="13">
+          <RealTime>00:00:36.2416063</RealTime>
+        </Time>
+        <Time id="14">
+          <RealTime>00:00:36.9779195</RealTime>
+        </Time>
+        <Time id="15">
+          <RealTime>00:00:36.2880359</RealTime>
+        </Time>
+        <Time id="16">
+          <RealTime>00:00:33.5098591</RealTime>
+        </Time>
+        <Time id="17">
+          <RealTime>00:00:36.3412659</RealTime>
+        </Time>
+        <Time id="18">
+          <RealTime>00:00:33.4131366</RealTime>
+        </Time>
+        <Time id="19">
+          <RealTime>00:00:35.9646049</RealTime>
+        </Time>
+        <Time id="20">
+          <RealTime>00:00:34.9424352</RealTime>
+        </Time>
+        <Time id="21">
+          <RealTime>00:00:33.4406523</RealTime>
+        </Time>
+        <Time id="22">
+          <RealTime>00:00:34.5768013</RealTime>
+        </Time>
+        <Time id="24">
+          <RealTime>00:00:33.5442023</RealTime>
+        </Time>
+        <Time id="25">
+          <RealTime>00:00:33.6537046</RealTime>
+        </Time>
+        <Time id="26">
+          <RealTime>00:00:32.8479262</RealTime>
+        </Time>
+        <Time id="27">
+          <RealTime>00:00:32.9167227</RealTime>
+        </Time>
+        <Time id="28">
+          <RealTime>00:00:34.1770894</RealTime>
+        </Time>
+        <Time id="29">
+          <RealTime>00:00:31.5631407</RealTime>
+        </Time>
+        <Time id="30">
+          <RealTime>00:00:33.1314007</RealTime>
+        </Time>
+        <Time id="31">
+          <RealTime>00:00:31.4442213</RealTime>
+        </Time>
+        <Time id="32">
+          <RealTime>00:00:32.3263056</RealTime>
+        </Time>
+        <Time id="33">
+          <RealTime>00:00:34.5072878</RealTime>
+        </Time>
+        <Time id="34">
+          <RealTime>00:00:33.7630228</RealTime>
+        </Time>
+        <Time id="35">
+          <RealTime>00:00:33.1505630</RealTime>
+        </Time>
+        <Time id="36">
+          <RealTime>00:00:33.9199775</RealTime>
+        </Time>
+        <Time id="37">
+          <RealTime>00:00:39.1255946</RealTime>
+        </Time>
+        <Time id="38">
+          <RealTime>00:00:31.0411120</RealTime>
+        </Time>
+      </SegmentHistory>
+    </Segment>
+    <Segment>
+      <Name>River Crossing</Name>
+      <Icon />
+      <SplitTimes>
+        <SplitTime name="Personal Best" />
+      </SplitTimes>
+      <BestSegmentTime />
+      <SegmentHistory>
+        <Time id="1">
+          <RealTime>00:00:28.9134814</RealTime>
+        </Time>
+        <Time id="2">
+          <RealTime>00:00:28.5389615</RealTime>
+        </Time>
+        <Time id="3">
+          <RealTime>00:00:27.1647340</RealTime>
+        </Time>
+        <Time id="4">
+          <RealTime>00:00:29.8370431</RealTime>
+        </Time>
+        <Time id="5">
+          <RealTime>00:00:28.5487334</RealTime>
+        </Time>
+        <Time id="6">
+          <RealTime>00:00:27.0062547</RealTime>
+        </Time>
+        <Time id="8">
+          <RealTime>00:00:26.6388819</RealTime>
+        </Time>
+        <Time id="9">
+          <RealTime>00:00:27.6423501</RealTime>
+        </Time>
+        <Time id="10">
+          <RealTime>00:00:27.3719046</RealTime>
+        </Time>
+        <Time id="11">
+          <RealTime>00:00:26.1772910</RealTime>
+        </Time>
+        <Time id="12">
+          <RealTime>00:00:28.1023247</RealTime>
+        </Time>
+        <Time id="13">
+          <RealTime>00:00:28.8388090</RealTime>
+        </Time>
+        <Time id="14">
+          <RealTime>00:00:26.0836460</RealTime>
+        </Time>
+        <Time id="15">
+          <RealTime>00:00:27.7693911</RealTime>
+        </Time>
+        <Time id="16">
+          <RealTime>00:00:27.1344565</RealTime>
+        </Time>
+        <Time id="17">
+          <RealTime>00:00:27.6641522</RealTime>
+        </Time>
+        <Time id="18">
+          <RealTime>00:00:27.8903325</RealTime>
+        </Time>
+        <Time id="19">
+          <RealTime>00:00:27.0852533</RealTime>
+        </Time>
+        <Time id="20">
+          <RealTime>00:00:27.1739210</RealTime>
+        </Time>
+        <Time id="21">
+          <RealTime>00:00:25.7132093</RealTime>
+        </Time>
+        <Time id="22">
+          <RealTime>00:00:26.9335661</RealTime>
+        </Time>
+        <Time id="24">
+          <RealTime>00:00:25.0018191</RealTime>
+        </Time>
+        <Time id="25">
+          <RealTime>00:00:25.9522767</RealTime>
+        </Time>
+        <Time id="26">
+          <RealTime>00:00:24.9545248</RealTime>
+        </Time>
+        <Time id="27">
+          <RealTime>00:00:27.1601061</RealTime>
+        </Time>
+        <Time id="28">
+          <RealTime>00:00:27.1064457</RealTime>
+        </Time>
+        <Time id="29">
+          <RealTime>00:00:25.9587279</RealTime>
+        </Time>
+        <Time id="30">
+          <RealTime>00:00:26.2467377</RealTime>
+        </Time>
+        <Time id="31">
+          <RealTime>00:00:25.9751748</RealTime>
+        </Time>
+        <Time id="32">
+          <RealTime>00:00:25.4146325</RealTime>
+        </Time>
+        <Time id="33">
+          <RealTime>00:00:24.3999052</RealTime>
+        </Time>
+        <Time id="34">
+          <RealTime>00:00:25.8501538</RealTime>
+        </Time>
+        <Time id="35">
+          <RealTime>00:00:25.0506542</RealTime>
+        </Time>
+        <Time id="36">
+          <RealTime>00:00:24.5952843</RealTime>
+        </Time>
+        <Time id="37">
+          <RealTime>00:00:26.2529236</RealTime>
+        </Time>
+        <Time id="38">
+          <RealTime>00:00:24.0337029</RealTime>
+        </Time>
+      </SegmentHistory>
+    </Segment>
+    <Segment>
+      <Name>Clocktower</Name>
+      <Icon />
+      <SplitTimes>
+        <SplitTime name="Personal Best" />
+      </SplitTimes>
+      <BestSegmentTime />
+      <SegmentHistory>
+        <Time id="1">
+          <RealTime>00:00:46.5936601</RealTime>
+        </Time>
+        <Time id="2">
+          <RealTime>00:00:44.6817012</RealTime>
+        </Time>
+        <Time id="3">
+          <RealTime>00:00:46.8935415</RealTime>
+        </Time>
+        <Time id="4">
+          <RealTime>00:00:46.7965649</RealTime>
+        </Time>
+        <Time id="5">
+          <RealTime>00:00:43.0246225</RealTime>
+        </Time>
+        <Time id="6">
+          <RealTime>00:00:47.4739910</RealTime>
+        </Time>
+        <Time id="8">
+          <RealTime>00:00:46.7379651</RealTime>
+        </Time>
+        <Time id="9">
+          <RealTime>00:00:54.6511211</RealTime>
+        </Time>
+        <Time id="10">
+          <RealTime>00:00:42.7128210</RealTime>
+        </Time>
+        <Time id="11">
+          <RealTime>00:00:42.0196842</RealTime>
+        </Time>
+        <Time id="12">
+          <RealTime>00:00:45.3625275</RealTime>
+        </Time>
+        <Time id="13">
+          <RealTime>00:00:45.3582141</RealTime>
+        </Time>
+        <Time id="14">
+          <RealTime>00:00:42.8117316</RealTime>
+        </Time>
+        <Time id="15">
+          <RealTime>00:00:43.2355638</RealTime>
+        </Time>
+        <Time id="16">
+          <RealTime>00:00:43.6218784</RealTime>
+        </Time>
+        <Time id="17">
+          <RealTime>00:00:44.8735770</RealTime>
+        </Time>
+        <Time id="18">
+          <RealTime>00:00:41.2570249</RealTime>
+        </Time>
+        <Time id="19">
+          <RealTime>00:00:44.4052605</RealTime>
+        </Time>
+        <Time id="20">
+          <RealTime>00:00:43.1435902</RealTime>
+        </Time>
+        <Time id="21">
+          <RealTime>00:00:41.5045697</RealTime>
+        </Time>
+        <Time id="22">
+          <RealTime>00:00:43.4890918</RealTime>
+        </Time>
+        <Time id="24">
+          <RealTime>00:00:40.2137609</RealTime>
+        </Time>
+        <Time id="25">
+          <RealTime>00:00:44.2630180</RealTime>
+        </Time>
+        <Time id="26">
+          <RealTime>00:00:39.9585520</RealTime>
+        </Time>
+        <Time id="27">
+          <RealTime>00:00:39.8491453</RealTime>
+        </Time>
+        <Time id="28">
+          <RealTime>00:00:42.8675395</RealTime>
+        </Time>
+        <Time id="29">
+          <RealTime>00:00:42.7032867</RealTime>
+        </Time>
+        <Time id="30">
+          <RealTime>00:00:42.6311077</RealTime>
+        </Time>
+        <Time id="31">
+          <RealTime>00:00:39.0656389</RealTime>
+        </Time>
+        <Time id="32">
+          <RealTime>00:00:42.8273039</RealTime>
+        </Time>
+        <Time id="34">
+          <RealTime>00:00:40.3795990</RealTime>
+        </Time>
+        <Time id="35">
+          <RealTime>00:00:48.0428687</RealTime>
+        </Time>
+        <Time id="36">
+          <RealTime>00:00:38.6237751</RealTime>
+        </Time>
+        <Time id="37">
+          <RealTime>00:00:47.1427838</RealTime>
+        </Time>
+        <Time id="38">
+          <RealTime>00:00:40.1894494</RealTime>
+        </Time>
+      </SegmentHistory>
+    </Segment>
+    <Segment>
+      <Name>Glass Caverns</Name>
+      <Icon />
+      <SplitTimes>
+        <SplitTime name="Personal Best" />
+      </SplitTimes>
+      <BestSegmentTime />
+      <SegmentHistory>
+        <Time id="1">
+          <RealTime>00:00:38.5439622</RealTime>
+        </Time>
+        <Time id="2">
+          <RealTime>00:00:40.6889163</RealTime>
+        </Time>
+        <Time id="3">
+          <RealTime>00:00:47.7865922</RealTime>
+        </Time>
+        <Time id="4">
+          <RealTime>00:00:37.1587501</RealTime>
+        </Time>
+        <Time id="5">
+          <RealTime>00:00:39.6796036</RealTime>
+        </Time>
+        <Time id="6">
+          <RealTime>00:00:39.0318584</RealTime>
+        </Time>
+        <Time id="8">
+          <RealTime>00:00:39.6161671</RealTime>
+        </Time>
+        <Time id="9">
+          <RealTime>00:00:37.1363573</RealTime>
+        </Time>
+        <Time id="10">
+          <RealTime>00:00:39.5541936</RealTime>
+        </Time>
+        <Time id="11">
+          <RealTime>00:00:45.5282955</RealTime>
+        </Time>
+        <Time id="12">
+          <RealTime>00:00:39.4972884</RealTime>
+        </Time>
+        <Time id="13">
+          <RealTime>00:00:39.1439601</RealTime>
+        </Time>
+        <Time id="14">
+          <RealTime>00:00:37.6423704</RealTime>
+        </Time>
+        <Time id="15">
+          <RealTime>00:00:36.4729874</RealTime>
+        </Time>
+        <Time id="16">
+          <RealTime>00:00:36.9178382</RealTime>
+        </Time>
+        <Time id="17">
+          <RealTime>00:00:35.6217617</RealTime>
+        </Time>
+        <Time id="18">
+          <RealTime>00:00:36.8335003</RealTime>
+        </Time>
+        <Time id="19">
+          <RealTime>00:00:37.8205286</RealTime>
+        </Time>
+        <Time id="20">
+          <RealTime>00:00:38.6918769</RealTime>
+        </Time>
+        <Time id="21">
+          <RealTime>00:00:36.5934208</RealTime>
+        </Time>
+        <Time id="24">
+          <RealTime>00:00:36.0516438</RealTime>
+        </Time>
+        <Time id="25">
+          <RealTime>00:00:34.9777748</RealTime>
+        </Time>
+        <Time id="26">
+          <RealTime>00:00:36.3667560</RealTime>
+        </Time>
+        <Time id="27">
+          <RealTime>00:00:34.1022374</RealTime>
+        </Time>
+        <Time id="28">
+          <RealTime>00:00:35.1880974</RealTime>
+        </Time>
+        <Time id="29">
+          <RealTime>00:00:36.5403911</RealTime>
+        </Time>
+        <Time id="30">
+          <RealTime>00:00:36.4632093</RealTime>
+        </Time>
+        <Time id="31">
+          <RealTime>00:00:41.5807740</RealTime>
+        </Time>
+        <Time id="32">
+          <RealTime>00:00:35.1157600</RealTime>
+        </Time>
+        <Time id="34">
+          <RealTime>00:00:36.0739808</RealTime>
+        </Time>
+        <Time id="35">
+          <RealTime>00:00:33.6039433</RealTime>
+        </Time>
+        <Time id="36">
+          <RealTime>00:00:35.2245406</RealTime>
+        </Time>
+        <Time id="37">
+          <RealTime>00:00:34.8662997</RealTime>
+        </Time>
+        <Time id="38">
+          <RealTime>00:00:35.7535377</RealTime>
+        </Time>
+      </SegmentHistory>
+    </Segment>
+    <Segment>
+      <Name>Sky Bridge</Name>
+      <Icon />
+      <SplitTimes>
+        <SplitTime name="Personal Best" />
+      </SplitTimes>
+      <BestSegmentTime />
+      <SegmentHistory>
+        <Time id="1">
+          <RealTime>00:00:35.6172256</RealTime>
+        </Time>
+        <Time id="2">
+          <RealTime>00:00:22.5091168</RealTime>
+        </Time>
+        <Time id="3">
+          <RealTime>00:00:23.2536148</RealTime>
+        </Time>
+        <Time id="4">
+          <RealTime>00:00:22.3806266</RealTime>
+        </Time>
+        <Time id="5">
+          <RealTime>00:00:23.1782754</RealTime>
+        </Time>
+        <Time id="8">
+          <RealTime>00:00:23.1437009</RealTime>
+        </Time>
+        <Time id="9">
+          <RealTime>00:00:22.8856303</RealTime>
+        </Time>
+        <Time id="10">
+          <RealTime>00:00:21.9769888</RealTime>
+        </Time>
+        <Time id="11">
+          <RealTime>00:00:22.7544856</RealTime>
+        </Time>
+        <Time id="12">
+          <RealTime>00:00:22.8938658</RealTime>
+        </Time>
+        <Time id="13">
+          <RealTime>00:00:22.1291249</RealTime>
+        </Time>
+        <Time id="14">
+          <RealTime>00:00:21.7356313</RealTime>
+        </Time>
+        <Time id="15">
+          <RealTime>00:00:21.9462137</RealTime>
+        </Time>
+        <Time id="16">
+          <RealTime>00:00:21.3159639</RealTime>
+        </Time>
+        <Time id="17">
+          <RealTime>00:00:20.7918645</RealTime>
+        </Time>
+        <Time id="18">
+          <RealTime>00:00:21.7768302</RealTime>
+        </Time>
+        <Time id="19">
+          <RealTime>00:00:21.5490997</RealTime>
+        </Time>
+        <Time id="20">
+          <RealTime>00:00:22.3036241</RealTime>
+        </Time>
+        <Time id="21">
+          <RealTime>00:00:22.7643338</RealTime>
+        </Time>
+        <Time id="24">
+          <RealTime>00:00:21.4091275</RealTime>
+        </Time>
+        <Time id="25">
+          <RealTime>00:00:21.9271491</RealTime>
+        </Time>
+        <Time id="26">
+          <RealTime>00:00:20.5239239</RealTime>
+        </Time>
+        <Time id="27">
+          <RealTime>00:00:21.5289438</RealTime>
+        </Time>
+        <Time id="28">
+          <RealTime>00:00:20.4483034</RealTime>
+        </Time>
+        <Time id="29">
+          <RealTime>00:00:21.4763142</RealTime>
+        </Time>
+        <Time id="30">
+          <RealTime>00:00:21.8897127</RealTime>
+        </Time>
+        <Time id="31">
+          <RealTime>00:00:20.1354608</RealTime>
+        </Time>
+        <Time id="32">
+          <RealTime>00:00:21.7875457</RealTime>
+        </Time>
+        <Time id="34">
+          <RealTime>00:00:20.3370376</RealTime>
+        </Time>
+        <Time id="35">
+          <RealTime>00:00:19.3540567</RealTime>
+        </Time>
+        <Time id="36">
+          <RealTime>00:00:21.0982562</RealTime>
+        </Time>
+        <Time id="37">
+          <RealTime>00:00:20.2922550</RealTime>
+        </Time>
+        <Time id="38">
+          <RealTime>00:00:19.3657588</RealTime>
+        </Time>
+      </SegmentHistory>
+    </Segment>
+    <Segment>
+      <Name>Archive</Name>
+      <Icon />
+      <SplitTimes>
+        <SplitTime name="Personal Best" />
+      </SplitTimes>
+      <BestSegmentTime />
+      <SegmentHistory>
+        <Time id="1">
+          <RealTime>00:00:35.1866909</RealTime>
+        </Time>
+        <Time id="2">
+          <RealTime>00:00:35.4806338</RealTime>
+        </Time>
+        <Time id="3">
+          <RealTime>00:00:35.2250416</RealTime>
+        </Time>
+        <Time id="4">
+          <RealTime>00:00:34.0639325</RealTime>
+        </Time>
+        <Time id="5">
+          <RealTime>00:00:34.9282713</RealTime>
+        </Time>
+        <Time id="8">
+          <RealTime>00:00:33.4388552</RealTime>
+        </Time>
+        <Time id="9">
+          <RealTime>00:00:31.8374062</RealTime>
+        </Time>
+        <Time id="10">
+          <RealTime>00:00:32.6777987</RealTime>
+        </Time>
+        <Time id="11">
+          <RealTime>00:00:35.0279960</RealTime>
+        </Time>
+        <Time id="12">
+          <RealTime>00:00:33.6984106</RealTime>
+        </Time>
+        <Time id="13">
+          <RealTime>00:00:43.5501840</RealTime>
+        </Time>
+        <Time id="14">
+          <RealTime>00:00:34.4305250</RealTime>
+        </Time>
+        <Time id="15">
+          <RealTime>00:00:32.7906399</RealTime>
+        </Time>
+        <Time id="16">
+          <RealTime>00:00:32.8554371</RealTime>
+        </Time>
+        <Time id="17">
+          <RealTime>00:00:34.0809322</RealTime>
+        </Time>
+        <Time id="18">
+          <RealTime>00:00:42.4661959</RealTime>
+        </Time>
+        <Time id="19">
+          <RealTime>00:00:33.0620489</RealTime>
+        </Time>
+        <Time id="21">
+          <RealTime>00:00:30.6548828</RealTime>
+        </Time>
+        <Time id="24">
+          <RealTime>00:00:31.6498827</RealTime>
+        </Time>
+        <Time id="25">
+          <RealTime>00:00:30.8515277</RealTime>
+        </Time>
+        <Time id="26">
+          <RealTime>00:00:32.6670965</RealTime>
+        </Time>
+        <Time id="27">
+          <RealTime>00:00:29.9450189</RealTime>
+        </Time>
+        <Time id="28">
+          <RealTime>00:00:30.7999529</RealTime>
+        </Time>
+        <Time id="29">
+          <RealTime>00:00:31.5917713</RealTime>
+        </Time>
+        <Time id="30">
+          <RealTime>00:00:31.7213482</RealTime>
+        </Time>
+        <Time id="31">
+          <RealTime>00:00:31.2085846</RealTime>
+        </Time>
+        <Time id="32">
+          <RealTime>00:00:29.1363950</RealTime>
+        </Time>
+        <Time id="34">
+          <RealTime>00:00:31.5987796</RealTime>
+        </Time>
+        <Time id="35">
+          <RealTime>00:00:29.4294517</RealTime>
+        </Time>
+        <Time id="36">
+          <RealTime>00:00:29.3745845</RealTime>
+        </Time>
+        <Time id="37">
+          <RealTime>00:00:30.5117281</RealTime>
+        </Time>
+        <Time id="38">
+          <RealTime>00:00:31.3384217</RealTime>
+        </Time>
+      </SegmentHistory>
+    </Segment>
+    <Segment>
+      <Name>Storm Gate</Name>
+      <Icon />
+      <SplitTimes>
+        <SplitTime name="Personal Best" />
+      </SplitTimes>
+      <BestSegmentTime />
+      <SegmentHistory>
+        <Time id="1">
+          <RealTime>00:00:26.0060550</RealTime>
+        </Time>
+        <Time id="2">
+          <RealTime>00:00:27.0141259</RealTime>
+        </Time>
+        <Time id="3">
+          <RealTime>00:00:26.1195943</RealTime>
+        </Time>
+        <Time id="4">
+          <RealTime>00:00:27.3733685</RealTime>
+        </Time>
+        <Time id="5">
+          <RealTime>00:00:27.2296966</RealTime>
+        </Time>
+        <Time id="8">
+          <RealTime>00:00:26.9718969</RealTime>
+        </Time>
+        <Time id="9">
+          <RealTime>00:00:25.8030283</RealTime>
+        </Time>
+        <Time id="10">
+          <RealTime>00:00:26.9261237</RealTime>
+        </Time>
+        <Time id="11">
+          <RealTime>00:00:26.3945605</RealTime>
+        </Time>
+        <Time id="12">
+          <RealTime>00:00:26.5642040</RealTime>
+        </Time>
+        <Time id="13">
+          <RealTime>00:00:27.1229442</RealTime>
+        </Time>
+        <Time id="14">
+          <RealTime>00:00:27.4995938</RealTime>
+        </Time>
+        <Time id="15">
+          <RealTime>00:00:26.4058040</RealTime>
+        </Time>
+        <Time id="16">
+          <RealTime>00:00:26.9786604</RealTime>
+        </Time>
+        <Time id="17">
+          <RealTime>00:00:25.8920205</RealTime>
+        </Time>
+        <Time id="18">
+          <RealTime>00:00:24.8873716</RealTime>
+        </Time>
+        <Time id="19">
+          <RealTime>00:00:25.4171897</RealTime>
+        </Time>
+        <Time id="21">
+          <RealTime>00:00:24.2266532</RealTime>
+        </Time>
+        <Time id="24">
+          <RealTime>00:00:25.4708906</RealTime>
+        </Time>
+        <Time id="25">
+          <RealTime>00:00:25.3390038</RealTime>
+        </Time>
+        <Time id="26">
+          <RealTime>00:00:25.8288379</RealTime>
+        </Time>
+        <Time id="27">
+          <RealTime>00:00:23.7646853</RealTime>
+        </Time>
+        <Time id="28">
+          <RealTime>00:00:23.9751675</RealTime>
+        </Time>
+        <Time id="29">
+          <RealTime>00:00:25.0953563</RealTime>
+        </Time>
+        <Time id="30">
+          <RealTime>00:00:24.3862095</RealTime>
+        </Time>
+        <Time id="31">
+          <RealTime>00:00:23.9186457</RealTime>
+        </Time>
+        <Time id="32">
+          <RealTime>00:00:25.1864894</RealTime>
+        </Time>
+        <Time id="34">
+          <RealTime>00:00:24.2724240</RealTime>
+        </Time>
+        <Time id="35">
+          <RealTime>00:00:23.7827975</RealTime>
+        </Time>
+        <Time id="36">
+          <RealTime>00:00:23.7660989</RealTime>
+        </Time>
+        <Time id="37">
+          <RealTime>00:00:24.9544612</RealTime>
+        </Time>
+        <Time id="38">
+          <RealTime>00:00:23.9676350</RealTime>
+        </Time>
+      </SegmentHistory>
+    </Segment>
+    <Segment>
+      <Name>Lower Vault</Name>
+      <Icon />
+      <SplitTimes>
+        <SplitTime name="Personal Best" />
+      </SplitTimes>
+      <BestSegmentTime />
+      <SegmentHistory>
+        <Time id="1">
+          <RealTime>00:00:29.9873296</RealTime>
+        </Time>
+        <Time id="2">
+          <RealTime>00:00:29.2444365</RealTime>
+        </Time>
+        <Time id="3">
+          <RealTime>00:00:30.0382732</RealTime>
+        </Time>
+        <Time id="4">
+          <RealTime>00:00:29.5451725</RealTime>
+        </Time>
+        <Time id="5">
+          <RealTime>00:00:29.8561386</RealTime>
+        </Time>
+        <Time id="8">
+          <RealTime>00:00:30.5223334</RealTime>
+        </Time>
+        <Time id="9">
+          <RealTime>00:00:30.6627526</RealTime>
+        </Time>
+        <Time id="10">
+          <RealTime>00:00:31.1326619</RealTime>
+        </Time>
+        <Time id="12">
+          <RealTime>00:00:31.2418948</RealTime>
+        </Time>
+        <Time id="13">
+          <RealTime>00:00:30.6222487</RealTime>
+        </Time>
+        <Time id="14">
+          <RealTime>00:00:28.6258169</RealTime>
+        </Time>
+        <Time id="15">
+          <RealTime>00:00:35.9184116</RealTime>
+        </Time>
+        <Time id="16">
+          <RealTime>00:00:30.3504238</RealTime>
+        </Time>
+        <Time id="17">
+          <RealTime>00:00:29.8398612</RealTime>
+        </Time>
+        <Time id="18">
+          <RealTime>00:00:28.8410558</RealTime>
+        </Time>
+        <Time id="19">
+          <RealTime>00:00:28.5310469</RealTime>
+        </Time>
+        <Time id="21">
+          <RealTime>00:00:28.7186103</RealTime>
+        </Time>
+        <Time id="24">
+          <RealTime>00:00:28.3366857</RealTime>
+        </Time>
+        <Time id="25">
+          <RealTime>00:00:27.4088763</RealTime>
+        </Time>
+        <Time id="26">
+          <RealTime>00:00:27.3729842</RealTime>
+        </Time>
+        <Time id="27">
+          <RealTime>00:00:28.7316499</RealTime>
+        </Time>
+        <Time id="28">
+          <RealTime>00:00:28.1521682</RealTime>
+        </Time>
+        <Time id="29">
+          <RealTime>00:00:28.7206886</RealTime>
+        </Time>
+        <Time id="30">
+          <RealTime>00:00:29.2864042</RealTime>
+        </Time>
+        <Time id="31">
+          <RealTime>00:00:27.1305193</RealTime>
+        </Time>
+        <Time id="32">
+          <RealTime>00:00:26.5599806</RealTime>
+        </Time>
+        <Time id="34">
+          <RealTime>00:00:26.8030190</RealTime>
+        </Time>
+        <Time id="35">
+          <RealTime>00:00:26.7709059</RealTime>
+        </Time>
+        <Time id="36">
+          <RealTime>00:00:26.9253552</RealTime>
+        </Time>
+        <Time id="37">
+          <RealTime>00:00:27.0301332</RealTime>
+        </Time>
+        <Time id="38">
+          <RealTime>00:00:28.3534451</RealTime>
+        </Time>
+      </SegmentHistory>
+    </Segment>
+    <Segment>
+      <Name>Final Ascent</Name>
+      <Icon />
+      <SplitTimes>
+        <SplitTime name="Personal Best" />
+      </SplitTimes>
+      <BestSegmentTime />
+      <SegmentHistory>
+        <Time id="2">
+          <RealTime>00:00:32.5953315</RealTime>
+        </Time>
+        <Time id="3">
+          <RealTime>00:00:31.8925509</RealTime>
+        </Time>
+        <Time id="4">
+          <RealTime>00:00:31.5852423</RealTime>
+        </Time>
+        <Time id="5">
+          <RealTime>00:00:30.6543187</RealTime>
+        </Time>
+        <Time id="8">
+          <RealTime>00:00:32.4799386</RealTime>
+        </Time>
+        <Time id="9">
+          <RealTime>00:00:31.2811849</RealTime>
+        </Time>
+        <Time id="10">
+          <RealTime>00:00:41.2801092</RealTime>
+        </Time>
+        <Time id="12">
+          <RealTime>00:00:30.5181592</RealTime>
+        </Time>
+        <Time id="13">
+          <RealTime>00:00:31.4651574</RealTime>
+        </Time>
+        <Time id="14">
+          <RealTime>00:00:43.4034672</RealTime>
+        </Time>
+        <Time id="15">
+          <RealTime>00:00:31.8057399</RealTime>
+        </Time>
+        <Time id="16">
+          <RealTime>00:00:30.4336336</RealTime>
+        </Time>
+        <Time id="17">
+          <RealTime>00:00:38.0316842</RealTime>
+        </Time>
+        <Time id="18">
+          <RealTime>00:00:42.0087123</RealTime>
+        </Time>
+        <Time id="21">
+          <RealTime>00:00:42.3979762</RealTime>
+        </Time>
+        <Time id="24">
+          <RealTime>00:00:30.2078307</RealTime>
+        </Time>
+        <Time id="25">
+          <RealTime>00:00:31.3501372</RealTime>
+        </Time>
+        <Time id="26">
+          <RealTime>00:00:30.8845534</RealTime>
+        </Time>
+        <Time id="27">
+          <RealTime>00:00:29.3048637</RealTime>
+        </Time>
+        <Time id="28">
+          <RealTime>00:00:28.6069464</RealTime>
+        </Time>
+        <Time id="29">
+          <RealTime>00:00:29.1904972</RealTime>
+        </Time>
+        <Time id="30">
+          <RealTime>00:00:28.4686543</RealTime>
+        </Time>
+        <Time id="31">
+          <RealTime>00:00:29.2283256</RealTime>
+        </Time>
+        <Time id="32">
+          <RealTime>00:00:28.4152235</RealTime>
+        </Time>
+        <Time id="34">
+          <RealTime>00:00:28.3314478</RealTime>
+        </Time>
+        <Time id="35">
+          <RealTime>00:00:28.0625392</RealTime>
+        </Time>
+        <Time id="36">
+          <RealTime>00:00:29.5360014</RealTime>
+        </Time>
+        <Time id="37">
+          <RealTime>00:00:30.0964307</RealTime>
+        </Time>
+        <Time id="38">
+          <RealTime>00:00:27.3064457</RealTime>
+        </Time>
+      </SegmentHistory>
+    </Segment>
+  </Segments>
+  <AutoSplitterSettings />
+</Run>
