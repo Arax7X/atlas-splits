@@ -1,8 +1,12 @@
 {
   "name": "atlas-splits",
   "private": true,
+  "version": "0.2.0",
+  "license": "MIT",
   "scripts": {
     "dev": "npm --prefix web run dev",
-    "build": "npm --prefix web run build"
+    "build": "npm --prefix web run build",
+    "test": "python3 -m unittest discover -s collector/tests && npm --prefix web test",
+    "import": "python3 collector/collect.py import"
   }
 }

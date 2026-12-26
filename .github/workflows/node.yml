@@ -1,11 +1,20 @@
-name: Web CI
+name: CI
 
 on:
   push:
   pull_request:
 
 jobs:
-  build:
+  collector:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m unittest discover -s collector/tests -v
+
+  web:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -15,4 +24,5 @@ jobs:
           cache: npm
           cache-dependency-path: web/package-lock.json
       - run: npm ci --prefix web
+      - run: npm --prefix web test
       - run: npm run build
