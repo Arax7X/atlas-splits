@@ -43,7 +43,7 @@ The site is exported as static files at build time, so it can be hosted anywhere
 ## Tests
 
 ```bash
-npm test   # 12 Python tests for the importer + 19 for the stats and dashboard
+npm test
 ```
 
 ## License
