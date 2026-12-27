@@ -22,7 +22,10 @@ DEFAULT_DATA = Path(__file__).resolve().parents[1] / "data" / "runs.json"
 def load(path: Path) -> list[dict]:
     if not path.exists():
         return []
-    data = json.loads(path.read_text(encoding="utf-8"))
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except ValueError as error:
+        raise SystemExit(f"{path} is not valid JSON: {error}") from None
     if not isinstance(data, list):
         raise SystemExit(f"{path} should contain a list of categories.")
     return data

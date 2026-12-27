@@ -151,6 +151,14 @@ class Format(unittest.TestCase):
     def test_rounding_carries(self):
         self.assertEqual(collect.fmt(59.999), "1:00.00")
 
+class DamagedData(unittest.TestCase):
+    def test_message_instead_of_traceback(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "runs.json"
+            path.write_text("[{", encoding="utf-8")
+            with self.assertRaisesRegex(SystemExit, "not valid JSON"):
+                collect.load(path)
+
 
 if __name__ == "__main__":
     unittest.main()
