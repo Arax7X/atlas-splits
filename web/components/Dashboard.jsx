@@ -30,6 +30,7 @@ function Overview({ category, summary, points }) {
   return (
     <>
       <div className="metrics">
+        <Metric label="Consistency" value={summary.spread == null ? "—" : `± ${formatTime(summary.spread)}`} note="spread of recent finishes" />
         <Metric label="Personal best" value={formatTime(summary.pb)} note={summary.pbAttempt ? `Attempt #${summary.pbAttempt}` : "No finished runs yet"} />
         <Metric label="Sum of best" value={formatTime(summary.sumOfBest)} note={summary.possibleTimeSave != null ? `${formatTime(summary.possibleTimeSave)} possible time save` : "Needs a time for every segment"} />
         <Metric label="Last 10 average" value={formatTime(summary.recentAverage)} note={`Median of all runs ${formatTime(summary.median)}`} />
