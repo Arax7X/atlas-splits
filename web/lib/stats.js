@@ -3,7 +3,9 @@
 export function formatTime(seconds, { sign = false, decimals = 2 } = {}) {
   if (seconds == null || !Number.isFinite(seconds)) return "—";
   const neg = seconds < 0;
-  let s = Math.abs(seconds);
+  // Round first, so 59.999 carries into the next minute.
+  const scale = 10 ** decimals;
+  let s = Math.round(Math.abs(seconds) * scale) / scale;
   const h = Math.floor(s / 3600);
   s -= h * 3600;
   const m = Math.floor(s / 60);

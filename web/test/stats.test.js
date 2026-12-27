@@ -100,3 +100,8 @@ describe("bundled sample data", () => {
     }
   });
 });
+
+it("carries rounded seconds into minutes", () => {
+  expect(formatTime(59.999)).toBe("1:00.00");
+  expect(formatTime(3599.999)).toBe("1:00:00.00");
+});
