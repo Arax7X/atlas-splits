@@ -36,7 +36,7 @@ def save(path: Path, data: list[dict]) -> None:
 def fmt(seconds: float | None) -> str:
     if seconds is None:
         return "—"
-    m, s = divmod(seconds, 60)
+    m, s = divmod(round(seconds, 2), 60)
     h, m = divmod(int(m), 60)
     return f"{h}:{m:02d}:{s:05.2f}" if h else f"{m}:{s:05.2f}"
 

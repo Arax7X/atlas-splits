@@ -147,6 +147,10 @@ class BadEncoding(unittest.TestCase):
         with self.assertRaises(LssError):
             parse_lss(b'<?xml version="1.0" encoding="x-bad"?><Run/>')
 
+class Format(unittest.TestCase):
+    def test_rounding_carries(self):
+        self.assertEqual(collect.fmt(59.999), "1:00.00")
+
 
 if __name__ == "__main__":
     unittest.main()
