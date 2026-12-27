@@ -159,6 +159,15 @@ class DamagedData(unittest.TestCase):
             with self.assertRaisesRegex(SystemExit, "not valid JSON"):
                 collect.load(path)
 
+class Remove(unittest.TestCase):
+    def test_remove_one_category(self):
+        with tempfile.TemporaryDirectory() as folder:
+            data = Path(folder) / "runs.json"
+            data.write_text(json.dumps([{"game": "G", "category": "Any%", "attempts": []}]))
+            self.assertEqual(collect.main(["--data", str(data), "remove", "G", "100%"]), 1)
+            self.assertEqual(collect.main(["--data", str(data), "remove", "G", "Any%"]), 0)
+            self.assertEqual(json.loads(data.read_text()), [])
+
 
 if __name__ == "__main__":
     unittest.main()

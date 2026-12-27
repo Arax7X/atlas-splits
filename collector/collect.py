@@ -74,6 +74,17 @@ def cmd_list(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_remove(args: argparse.Namespace) -> int:
+    data = load(args.data)
+    kept = [c for c in data if (c["game"], c["category"]) != (args.game, args.category)]
+    if len(kept) == len(data):
+        print(f"No category {args.game} — {args.category}.", file=sys.stderr)
+        return 1
+    save(args.data, kept)
+    print(f"Removed {args.game} — {args.category}")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Import LiveSplit splits for Atlas Splits.")
     parser.add_argument("--data", type=Path, default=DEFAULT_DATA, help="data file (default: data/runs.json)")
@@ -83,6 +94,10 @@ def main(argv: list[str] | None = None) -> int:
     p_import.set_defaults(func=cmd_import)
     p_list = sub.add_parser("list", help="show what's in the data file")
     p_list.set_defaults(func=cmd_list)
+    p_remove = sub.add_parser("remove", help="delete a category from the data file")
+    p_remove.add_argument("game")
+    p_remove.add_argument("category")
+    p_remove.set_defaults(func=cmd_remove)
     args = parser.parse_args(argv)
     return args.func(args)
 
