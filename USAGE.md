@@ -49,3 +49,11 @@ npm test
 ## License
 
 MIT
+
+## Removing and consistency
+
+```sh
+python3 collector/collect.py remove "Game name" "Any%"
+```
+
+The overview shows the spread of the last ten finished runs; lower is steadier.
