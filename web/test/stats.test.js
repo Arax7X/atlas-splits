@@ -110,3 +110,9 @@ it("quotes a segment name with a carriage return", () => {
   const csv = toCsv({ segments: ["a\rb"], attempts: [] });
   expect(csv).toContain('"a\rb (s)"');
 });
+
+describe("spread", () => {
+  it("is the standard deviation of recent finishes", () => {
+    expect(summarize(sample).spread).toBeCloseTo(2.055, 2);
+  });
+});

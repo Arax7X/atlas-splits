@@ -80,6 +80,8 @@ export function summarize(category) {
     median: median(times),
     recentAverage: mean(recent),
     recentCount: recent.length,
+    // Standard deviation of the recent finishes: lower means steadier runs.
+    spread: recent.length > 1 ? Math.sqrt(mean(recent.map((t) => (t - mean(recent)) ** 2))) : null,
     mostResets: segs.reduce((m, s) => (s.resets > (m?.resets ?? 0) ? s : m), null),
   };
 }
