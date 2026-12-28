@@ -43,6 +43,13 @@ SMALL = """<?xml version="1.0" encoding="UTF-8"?>
 """
 
 
+class SubsplitNames(unittest.TestCase):
+    def test_markers_are_not_part_of_the_name(self):
+        text = SMALL.replace("<Name>Start &amp; Woods</Name>", "<Name>-Woods</Name>").replace(
+            "<Name>Castle</Name>", "<Name>{World 1}Castle</Name>")
+        self.assertEqual(parse_lss(text).segments, ["Woods", "Castle"])
+
+
 class ParseTime(unittest.TestCase):
     def test_formats(self):
         self.assertEqual(parse_time("00:03:02.4300000"), 182.43)

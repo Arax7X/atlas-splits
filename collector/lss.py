@@ -89,6 +89,15 @@ class Category:
         }
 
 
+_SUBSPLIT = re.compile(r"^(?:-\s*|\{[^}]*\}\s*)")
+
+
+def segment_name(text: str, number: int) -> str:
+    """Drop LiveSplit's subsplit markers: "-Cave" and "{Forest}Exit" are layout hints."""
+    name = text.strip()
+    return _SUBSPLIT.sub("", name).strip() or name or f"Segment {number}"
+
+
 def parse_lss(source: str | bytes | Path) -> Category:
     """Parse the text (or path) of a .lss file."""
     if isinstance(source, Path):
@@ -105,7 +114,7 @@ def parse_lss(source: str | bytes | Path) -> Category:
     segment_nodes = root.findall("./Segments/Segment")
     if not segment_nodes:
         raise LssError("The file has no segments.")
-    names = [(s.findtext("Name") or f"Segment {i + 1}").strip() for i, s in enumerate(segment_nodes)]
+    names = [segment_name(s.findtext("Name") or "", i + 1) for i, s in enumerate(segment_nodes)]
 
     # Segment durations per attempt id, from each segment's history.
     history: list[dict[int, float | None]] = []
