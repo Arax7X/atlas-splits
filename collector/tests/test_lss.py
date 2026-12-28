@@ -179,6 +179,16 @@ class Export(unittest.TestCase):
                 self.assertEqual(collect.main(["--data", str(data), "export"]), 0)
         self.assertEqual(out.getvalue().splitlines()[1], '"G, the",Any%,1,True,61.5')
 
+class WrongShape(unittest.TestCase):
+    def test_bad_entries_give_a_message(self):
+        with tempfile.TemporaryDirectory() as folder:
+            data = Path(folder) / "runs.json"
+            for text in ("[1]", "[{}]", '[{"game":"g","category":"c","attempts":[{}]}]', "[" * 100000):
+                data.write_text(text)
+                with self.assertRaises(SystemExit) as raised:
+                    collect.main(["--data", str(data), "list"])
+                self.assertIn("runs.json", str(raised.exception))
+
 
 if __name__ == "__main__":
     unittest.main()

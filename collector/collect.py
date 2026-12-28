@@ -25,11 +25,22 @@ def load(path: Path) -> list[dict]:
         return []
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
-    except ValueError as error:
+    except (ValueError, RecursionError) as error:
         raise SystemExit(f"{path} is not valid JSON: {error}") from None
     if not isinstance(data, list):
         raise SystemExit(f"{path} should contain a list of categories.")
+    for number, entry in enumerate(data, 1):
+        if not is_category(entry):
+            raise SystemExit(f"{path}: entry {number} is not a category with a game, category and attempts.")
     return data
+
+
+def is_category(entry) -> bool:
+    return (isinstance(entry, dict)
+            and isinstance(entry.get("game"), str)
+            and isinstance(entry.get("category"), str)
+            and isinstance(entry.get("attempts"), list)
+            and all(isinstance(a, dict) and "finished" in a and "time" in a for a in entry["attempts"]))
 
 
 def save(path: Path, data: list[dict]) -> None:
