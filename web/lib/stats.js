@@ -38,16 +38,21 @@ export function progression(category) {
   });
 }
 
+// After a skipped split, LiveSplit stores the time of both segments on the later one,
+// so it says nothing about that segment on its own.
+const ownTime = (attempt, i) =>
+  Number.isFinite(attempt.segments[i]) && (i === 0 || Number.isFinite(attempt.segments[i - 1])) ? attempt.segments[i] : null;
+
 export function segmentStats(category) {
   const finished = finishedAttempts(category);
   const pbRun = finished.reduce((b, a) => (!b || a.time < b.time ? a : b), null);
   return category.segments.map((name, i) => {
-    const times = category.attempts.map((a) => a.segments[i]).filter((t) => Number.isFinite(t));
+    const times = category.attempts.map((a) => ownTime(a, i)).filter((t) => t != null);
     // A run reached segment i if it completed every segment before it.
     const reached = category.attempts.filter((a) => a.segments.length >= i).length;
     const resets = category.attempts.filter((a) => !a.finished && a.segments.length === i).length;
     const best = times.length ? Math.min(...times) : null;
-    const pbSplit = pbRun ? pbRun.segments[i] ?? null : null;
+    const pbSplit = pbRun ? ownTime(pbRun, i) : null;
     return {
       name,
       best,

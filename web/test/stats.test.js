@@ -116,3 +116,23 @@ describe("spread", () => {
     expect(summarize(sample).spread).toBeCloseTo(2.055, 2);
   });
 });
+
+describe("skipped splits", () => {
+  it("does not count the combined time as the later segment's own", () => {
+    const category = {
+      game: "G",
+      category: "C",
+      segments: ["One", "Two"],
+      attempts: [
+        { id: 1, finished: true, time: 70, segments: [null, 70] },
+        { id: 2, finished: true, time: 80, segments: [40, 40] },
+      ],
+    };
+    const two = segmentStats(category)[1];
+    expect(two.average).toBe(40);
+    expect(two.best).toBe(40);
+    expect(two.completed).toBe(1);
+    expect(two.pbSplit).toBe(null);
+    expect(two.timeSave).toBe(null);
+  });
+});
