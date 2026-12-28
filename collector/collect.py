@@ -97,12 +97,17 @@ def cmd_remove(args: argparse.Namespace) -> int:
     return 0
 
 
+def plain(text: str) -> str:
+    """A name from a shared splits file must not run as a formula in a spreadsheet."""
+    return "'" + text if text.startswith(("=", "+", "-", "@", "\t", "\r")) else text
+
+
 def cmd_export(args: argparse.Namespace) -> int:
     writer = csv.writer(sys.stdout, lineterminator="\n")
     writer.writerow(["game", "category", "attempt", "finished", "seconds"])
     for c in load(args.data):
         for number, a in enumerate(c["attempts"], 1):
-            writer.writerow([c["game"], c["category"], number, a["finished"], a["time"]])
+            writer.writerow([plain(c["game"]), plain(c["category"]), number, a["finished"], a["time"]])
     return 0
 
 

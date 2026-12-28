@@ -189,6 +189,11 @@ class WrongShape(unittest.TestCase):
                     collect.main(["--data", str(data), "list"])
                 self.assertIn("runs.json", str(raised.exception))
 
+class Formulas(unittest.TestCase):
+    def test_names_are_defused(self):
+        self.assertEqual(collect.plain('=HYPERLINK("x")'), '\'=HYPERLINK("x")')
+        self.assertEqual(collect.plain("Any%"), "Any%")
+
 
 if __name__ == "__main__":
     unittest.main()
