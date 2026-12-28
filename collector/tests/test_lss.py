@@ -168,6 +168,17 @@ class Remove(unittest.TestCase):
             self.assertEqual(collect.main(["--data", str(data), "remove", "G", "Any%"]), 0)
             self.assertEqual(json.loads(data.read_text()), [])
 
+class Export(unittest.TestCase):
+    def test_attempts_become_rows(self):
+        import contextlib, io
+        with tempfile.TemporaryDirectory() as folder:
+            data = Path(folder) / "runs.json"
+            data.write_text(json.dumps([{"game": "G, the", "category": "Any%",
+                                         "attempts": [{"finished": True, "time": 61.5}]}]))
+            with contextlib.redirect_stdout(io.StringIO()) as out:
+                self.assertEqual(collect.main(["--data", str(data), "export"]), 0)
+        self.assertEqual(out.getvalue().splitlines()[1], '"G, the",Any%,1,True,61.5')
+
 
 if __name__ == "__main__":
     unittest.main()

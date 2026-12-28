@@ -8,6 +8,7 @@
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import sys
 from pathlib import Path
@@ -85,6 +86,15 @@ def cmd_remove(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_export(args: argparse.Namespace) -> int:
+    writer = csv.writer(sys.stdout, lineterminator="\n")
+    writer.writerow(["game", "category", "attempt", "finished", "seconds"])
+    for c in load(args.data):
+        for number, a in enumerate(c["attempts"], 1):
+            writer.writerow([c["game"], c["category"], number, a["finished"], a["time"]])
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Import LiveSplit splits for Atlas Splits.")
     parser.add_argument("--data", type=Path, default=DEFAULT_DATA, help="data file (default: data/runs.json)")
@@ -94,6 +104,8 @@ def main(argv: list[str] | None = None) -> int:
     p_import.set_defaults(func=cmd_import)
     p_list = sub.add_parser("list", help="show what's in the data file")
     p_list.set_defaults(func=cmd_list)
+    p_export = sub.add_parser("export", help="print every attempt as CSV")
+    p_export.set_defaults(func=cmd_export)
     p_remove = sub.add_parser("remove", help="delete a category from the data file")
     p_remove.add_argument("game")
     p_remove.add_argument("category")
