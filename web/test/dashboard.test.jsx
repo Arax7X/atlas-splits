@@ -93,6 +93,16 @@ describe("Dashboard", () => {
     click.mockRestore();
   });
 
+  it("names the CSV file after non-English game names too", async () => {
+    URL.createObjectURL = vi.fn(() => "blob:x");
+    URL.revokeObjectURL = vi.fn();
+    const click = vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => {});
+    const { user } = setup([{ ...glitchless, game: "ゼルダ", category: "Любой" }]);
+    await user.click(screen.getByRole("button", { name: "Export CSV" }));
+    expect(click.mock.contexts[0].download).toBe("ゼルダ-любой.csv");
+    click.mockRestore();
+  });
+
   it("explains how to import when there's no data", () => {
     setup([]);
     expect(screen.getByRole("heading", { name: "No runs yet" })).toBeTruthy();

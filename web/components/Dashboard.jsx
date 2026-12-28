@@ -129,7 +129,8 @@ export default function Dashboard({ categories }) {
     );
   }
 
-  const fileName = `${categoryKey(category).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}.csv`;
+  const slug = categoryKey(category).toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu, "-").replace(/^-|-$/g, "");
+  const fileName = `${slug || "runs"}.csv`;
 
   return (
     <main>
