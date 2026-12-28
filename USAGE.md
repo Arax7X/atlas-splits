@@ -57,3 +57,7 @@ python3 collector/collect.py remove "Game name" "Any%"
 ```
 
 The overview shows the spread of the last ten finished runs; lower is steadier.
+
+## Spreadsheet export
+
+`python3 collector/collect.py export > attempts.csv` writes one row per attempt.
