@@ -99,7 +99,7 @@ export function categoryKey(category) {
 
 function csvCell(value) {
   let s = value == null ? "" : String(value);
-  if (/^[=+\-@]/.test(s)) s = `'${s}`;
+  if (/^[=+\-@\t\r]/.test(s)) s = `'${s}`;
   return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 }
 

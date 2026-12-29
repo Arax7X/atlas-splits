@@ -148,3 +148,7 @@ describe("best segments saved by LiveSplit", () => {
     expect(summarize(category).sumOfBest).toBe(65);
   });
 });
+
+it("defuses a name that starts with a tab", () => {
+  expect(toCsv({ segments: ["\t=1+1"], attempts: [] })).toContain("'\t=1+1 (s)");
+});
