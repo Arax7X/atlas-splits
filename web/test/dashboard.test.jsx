@@ -108,3 +108,28 @@ describe("Dashboard", () => {
     expect(screen.getByRole("heading", { name: "No runs yet" })).toBeTruthy();
   });
 });
+
+describe("progress chart scale", () => {
+  const chartOf = (...times) => {
+    cleanup();
+    setup([{ game: "G", category: "C", segments: ["A"], attempts: times.map((time, i) => ({ id: i + 1, started: null, finished: true, time, segments: [time] })) }]);
+    const chart = screen.getByRole("img", { name: /Finished run times/ });
+    return {
+      lines: [...chart.querySelectorAll("line.grid")].map((l) => Number(l.getAttribute("y1"))),
+      labels: [...chart.querySelectorAll("g > text.axis")].map((t) => t.textContent),
+      runs: [...chart.querySelector("path").getAttribute("d").matchAll(/,([-\d.]+)/g)].map((m) => Number(m[1])),
+    };
+  };
+
+  it("keeps the slowest run inside the plot", () => {
+    const { lines, runs } = chartOf(101, 92, 96);
+    expect(Math.min(...runs)).toBeGreaterThanOrEqual(Math.min(...lines));
+    expect(Math.max(...runs)).toBeLessThanOrEqual(Math.max(...lines));
+  });
+
+  it("labels close finishes differently", () => {
+    const { labels } = chartOf(100.6, 100.1);
+    expect(new Set(labels).size).toBe(labels.length);
+    expect(labels).toContain("1:40.2");
+  });
+});

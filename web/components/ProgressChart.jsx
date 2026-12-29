@@ -14,10 +14,10 @@ function niceTicks(min, max, count = 4) {
   const raw = span / count;
   const mag = 10 ** Math.floor(Math.log10(raw));
   const step = [1, 2, 5, 10].map((m) => m * mag).find((s) => s >= raw);
-  const start = Math.floor(min / step) * step;
-  const ticks = [];
-  for (let v = start; v <= max + step / 2; v += step) ticks.push(Math.round(v * 1000) / 1000);
-  return ticks;
+  // The first and last tick must enclose every run, or a point is drawn outside the plot.
+  const first = Math.floor(min / step);
+  const last = Math.max(first + 1, Math.ceil(max / step - 1e-6));
+  return Array.from({ length: last - first + 1 }, (_, i) => Math.round((first + i) * step * 1000) / 1000);
 }
 
 export default function ProgressChart({ points }) {
@@ -28,6 +28,8 @@ export default function ProgressChart({ points }) {
   const ticks = niceTicks(Math.min(...times), Math.max(...times));
   const yMin = ticks[0];
   const yMax = ticks[ticks.length - 1];
+  // Close finishes need fractions of a second, or neighbouring labels read the same.
+  const decimals = Math.min(3, Math.max(0, -Math.floor(Math.log10(ticks[1] - ticks[0]) + 1e-9)));
   const x = (n) => PAD.left + ((n - 1) / (points.length - 1)) * (W - PAD.left - PAD.right);
   const y = (t) => PAD.top + (1 - (t - yMin) / (yMax - yMin || 1)) * (H - PAD.top - PAD.bottom);
   const runLine = points.map((p, i) => `${i ? "L" : "M"}${x(p.n).toFixed(1)},${y(p.time).toFixed(1)}`).join(" ");
@@ -52,7 +54,7 @@ export default function ProgressChart({ points }) {
           {ticks.map((t) => (
             <g key={t}>
               <line x1={PAD.left} x2={W - PAD.right} y1={y(t)} y2={y(t)} className="grid" />
-              <text x={PAD.left - 10} y={y(t) + 4} textAnchor="end" className="axis">{formatTime(t, { decimals: 0 })}</text>
+              <text x={PAD.left - 10} y={y(t) + 4} textAnchor="end" className="axis">{formatTime(t, { decimals })}</text>
             </g>
           ))}
           <text x={PAD.left} y={H - 8} className="axis">Run 1</text>
