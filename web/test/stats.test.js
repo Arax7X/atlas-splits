@@ -136,3 +136,15 @@ describe("skipped splits", () => {
     expect(two.timeSave).toBe(null);
   });
 });
+
+describe("best segments saved by LiveSplit", () => {
+  const category = {
+    game: "G", category: "C", segments: ["A", "B"], golds: [25, null],
+    attempts: [{ id: 1, finished: true, time: 70, segments: [30, 40] }],
+  };
+
+  it("uses a saved best that is better than anything left in the history", () => {
+    expect(segmentStats(category).map((s) => [s.best, s.timeSave])).toEqual([[25, 5], [40, 0]]);
+    expect(summarize(category).sumOfBest).toBe(65);
+  });
+});

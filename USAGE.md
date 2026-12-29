@@ -32,7 +32,7 @@ To publish your own dashboard, fork the repo, import your splits, push, and turn
 
 | Part | What it does |
 | --- | --- |
-| `collector/lss.py` | Reads LiveSplit XML: attempts, final times and per-segment history. Ignores imported history and handles resets |
+| `collector/lss.py` | Reads LiveSplit XML: attempts, final times and per-segment history. Ignores imported history, handles resets and keeps LiveSplit's saved best segments |
 | `collector/collect.py` | Command line: `import` and `list` |
 | `web/lib/stats.js` | Personal best, sum of best, time save, reset rates, progression and CSV |
 | `web/components/` | The dashboard and the SVG progress chart |

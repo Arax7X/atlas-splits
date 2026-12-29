@@ -202,5 +202,13 @@ class Formulas(unittest.TestCase):
         self.assertEqual(collect.plain("Any%"), "Any%")
 
 
+class GoldTests(unittest.TestCase):
+    def test_keeps_the_best_segment_times_livesplit_saved(self):
+        text = SMALL.replace("<Name>Castle</Name>",
+                             "<Name>Castle</Name><BestSegmentTime><RealTime>00:01:59</RealTime></BestSegmentTime>")
+        self.assertEqual(parse_lss(text).to_dict()["golds"], [None, 119.0])
+        self.assertNotIn("golds", parse_lss(SMALL).to_dict())
+
+
 if __name__ == "__main__":
     unittest.main()

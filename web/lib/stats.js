@@ -51,7 +51,9 @@ export function segmentStats(category) {
     // A run reached segment i if it completed every segment before it.
     const reached = category.attempts.filter((a) => a.segments.length >= i).length;
     const resets = category.attempts.filter((a) => !a.finished && a.segments.length === i).length;
-    const best = times.length ? Math.min(...times) : null;
+    // LiveSplit keeps the best segment even after the run that set it is deleted.
+    const known = [...times, category.golds?.[i]].filter((t) => Number.isFinite(t));
+    const best = known.length ? Math.min(...known) : null;
     const pbSplit = pbRun ? ownTime(pbRun, i) : null;
     return {
       name,

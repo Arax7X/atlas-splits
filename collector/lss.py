@@ -75,18 +75,23 @@ class Category:
     category: str
     segments: list[str]
     attempts: list[Attempt]
+    # LiveSplit's own best time for each segment, where the file has one.
+    golds: list[float | None] = field(default_factory=list)
 
     @property
     def key(self) -> str:
         return f"{self.game} — {self.category}"
 
     def to_dict(self) -> dict:
-        return {
+        data = {
             "game": self.game,
             "category": self.category,
             "segments": self.segments,
             "attempts": [a.to_dict() for a in self.attempts],
         }
+        if any(g is not None for g in self.golds):
+            data["golds"] = self.golds
+        return data
 
 
 _SUBSPLIT = re.compile(r"^(?:-\s*|\{[^}]*\}\s*)")
@@ -144,7 +149,9 @@ def parse_lss(source: str | bytes | Path) -> Category:
         attempts.append(Attempt(attempt_id, _iso(node.get("started")), total, segs))
 
     attempts.sort(key=lambda a: a.id)
-    return Category(game, category, names, attempts)
+    # These survive a cleared history, so they can be better than any time left in it.
+    golds = [_real_time(s.find("BestSegmentTime")) for s in segment_nodes]
+    return Category(game, category, names, attempts, golds)
 
 
 def merge(existing: list[dict], new: Category) -> list[dict]:
