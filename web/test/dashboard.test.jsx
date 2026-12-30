@@ -68,6 +68,14 @@ describe("Dashboard", () => {
     }
   });
 
+  it("shows every segment once when two share a name", async () => {
+    const twice = { ...anyPct, category: "Twice", segments: ["Boss", "Boss", "End"] };
+    const { user } = setup([twice, glitchless]);
+    await user.click(screen.getByRole("button", { name: "Segments" }));
+    await user.selectOptions(screen.getByRole("combobox"), "1");
+    expect(screen.getAllByRole("row").slice(1).map((r) => r.firstChild.textContent)).toEqual(["Only"]);
+  });
+
   it("filters the attempts view", async () => {
     const { user } = setup();
     await user.click(screen.getByRole("button", { name: "Attempts" }));

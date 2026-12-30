@@ -97,8 +97,8 @@ function Segments({ category }) {
       <table>
         <thead><tr><th>Segment</th><th className="num">Best</th><th className="num">Average</th><th className="num">In PB</th><th className="num">Time save</th><th className="num">Resets</th></tr></thead>
         <tbody>
-          {rows.map((s) => (
-            <tr key={s.name}>
+          {rows.map((s, i) => (
+            <tr key={i}>
               <td>{s.name}</td>
               <td className="num time">{formatTime(s.best)}</td>
               <td className="num">{formatTime(s.average)}</td>
