@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -143,5 +144,15 @@ describe("progress chart scale", () => {
     const { labels } = chartOf(100.6, 100.1);
     expect(new Set(labels).size).toBe(labels.length);
     expect(labels).toContain("1:40.2");
+  });
+});
+
+describe("phone layout", () => {
+  it("stacks the menu above the content and lets tables scroll", () => {
+    // jsdom does no layout, so this checks that the rules are still there.
+    const css = readFileSync("app/globals.css", "utf8");
+    const phone = css.slice(css.indexOf("@media (max-width: 760px)"));
+    expect(phone).toContain("main { grid-template-columns: minmax(0, 1fr);");
+    expect(phone).toContain("overflow-x: auto;");
   });
 });
