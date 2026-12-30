@@ -169,3 +169,26 @@ describe("phone layout", () => {
     expect(phone).toContain("overflow-x: auto;");
   });
 });
+
+describe("opening a .lss file in the page", () => {
+  const lss = (name) => new File([readFileSync(`../examples/${name}.lss`)], `${name}.lss`);
+
+  it("adds its category and shows it", async () => {
+    const { user } = setup();
+    await user.upload(screen.getByLabelText("Open your .lss file"), lss("lantern-quest-glitchless"));
+    expect((await screen.findByRole("heading", { level: 1, name: "Glitchless" })).textContent).toBe("Glitchless");
+    expect(screen.getByText("Lantern Quest (sample)")).toBeTruthy();
+    expect(screen.getAllByRole("option")).toHaveLength(3);
+    // Opening it again replaces it instead of listing it twice.
+    await user.upload(screen.getByLabelText("Open your .lss file"), lss("lantern-quest-glitchless"));
+    expect(screen.getAllByRole("option")).toHaveLength(3);
+  });
+
+  it("works when nothing has been imported yet, and says why a file is refused", async () => {
+    const { user } = setup([]);
+    await user.upload(screen.getByLabelText("Open your .lss file"), new File(["<Other/>"], "x.lss"));
+    expect((await screen.findByRole("alert")).textContent).toMatch(/x\.lss: Not a LiveSplit file/);
+    await user.upload(screen.getByLabelText("Open your .lss file"), lss("lantern-quest-any"));
+    expect(await screen.findByRole("heading", { level: 1, name: "Any%" })).toBeTruthy();
+  });
+});

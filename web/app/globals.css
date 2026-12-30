@@ -15,6 +15,13 @@ nav .active { color: #e1eaf4; background: #16263a; }
 .picker { display: block; margin-top: 26px; padding-top: 18px; border-top: 1px solid #1d2d40; }
 .picker span { display: block; color: #7f92a6; font-size: 12px; margin-bottom: 8px; }
 .picker select { width: 100%; border: 1px solid #263a51; border-radius: 7px; color: #c6d3e1; background: #101d2d; padding: 8px; }
+.open-file { margin-top: 18px; }
+.open-button { display: block; border: 1px solid #2a3c52; border-radius: 7px; color: #b8c7d7; background: #111f30; padding: 9px 12px; text-align: center; cursor: pointer; }
+.open-button:hover, .open-button:focus-within { border-color: #61d6a8; }
+.open-button input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.game-time { display: flex; align-items: center; gap: 7px; margin-top: 9px; color: #91a3b6; font-size: 12px; }
+.open-file p { margin: 7px 0 0; color: #71859a; font-size: 11px; }
+.open-file .open-error { color: #e9b9a4; overflow-wrap: anywhere; }
 .content { min-width: 0; padding-bottom: 28px; }
 header { height: 92px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #203149; background: #0a1625; padding: 16px 28px; }
 header p { margin: 0 0 5px; color: #71859a; font-size: 12px; }

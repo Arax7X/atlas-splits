@@ -15,6 +15,10 @@ Speedrun stats from your **LiveSplit** files. Import your `.lss` splits and see 
 
 ## Use it with your own splits
 
+The quickest way: press **Open your .lss file** on the page (also in the [live demo](https://arax7x.github.io/atlas-splits/)). The file is read in your browser, nothing is uploaded, and it is gone when you reload. Tick **Use Game Time** first for games that remove load times.
+
+To keep your runs on the page, import them:
+
 You need Python 3.10+ and Node.js 20+.
 
 ```bash

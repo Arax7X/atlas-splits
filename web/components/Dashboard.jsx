@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import ProgressChart from "./ProgressChart.jsx";
+import { parseLss } from "../lib/lss.js";
 import { categoryKey, formatTime, progression, segmentStats, summarize, toCsv } from "../lib/stats.js";
 
 const pct = (x) => `${Math.round(x * 100)}%`;
@@ -113,18 +114,67 @@ function Segments({ category }) {
   );
 }
 
-export default function Dashboard({ categories }) {
+function readText(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result));
+    reader.onerror = () => reject(new Error("The file couldn't be read."));
+    reader.readAsText(file);
+  });
+}
+
+// Reads the file on this computer only; nothing is sent anywhere or saved.
+function OpenFile({ onOpen }) {
+  const [gameTime, setGameTime] = useState(false);
+  const [error, setError] = useState("");
+  const open = async (event) => {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    if (!file) return;
+    try {
+      onOpen(parseLss(await readText(file), { gameTime }));
+      setError("");
+    } catch (e) {
+      setError(`${file.name}: ${e.message}`);
+    }
+  };
+  return (
+    <div className="open-file">
+      <label className="open-button">
+        Open your .lss file
+        <input type="file" accept=".lss" onChange={open} />
+      </label>
+      <label className="game-time">
+        <input type="checkbox" checked={gameTime} onChange={(e) => setGameTime(e.target.checked)} />
+        Use Game Time
+      </label>
+      <p>The file stays in your browser.</p>
+      {error && <p className="open-error" role="alert">{error}</p>}
+    </div>
+  );
+}
+
+export default function Dashboard({ categories: published }) {
+  const [categories, setCategories] = useState(published);
   const [index, setIndex] = useState(0);
   const [view, setView] = useState("overview");
   const category = categories[index];
   const summary = useMemo(() => (category ? summarize(category) : null), [category]);
   const points = useMemo(() => (category ? progression(category) : []), [category]);
 
+  // The same game and category replaces the one shown, as the importer does.
+  const openCategory = (opened) => {
+    const at = categories.findIndex((c) => categoryKey(c) === categoryKey(opened));
+    setCategories(at < 0 ? [...categories, opened] : categories.map((c, i) => (i === at ? opened : c)));
+    setIndex(at < 0 ? categories.length : at);
+  };
+
   if (!category) {
     return (
       <main className="no-data">
         <h1>No runs yet</h1>
-        <p>Import a LiveSplit file with <code>python3 collector/collect.py import my-splits.lss</code>, then reload.</p>
+        <p>Open a LiveSplit file here, or import it for good with <code>python3 collector/collect.py import my-splits.lss</code>, then reload.</p>
+        <OpenFile onOpen={openCategory} />
       </main>
     );
   }
@@ -147,6 +197,7 @@ export default function Dashboard({ categories }) {
             {categories.map((c, i) => <option key={categoryKey(c)} value={i}>{c.category} · {c.game}</option>)}
           </select>
         </label>
+        <OpenFile onOpen={openCategory} />
       </aside>
       <section className="content">
         <header>
