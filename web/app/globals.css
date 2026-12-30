@@ -53,7 +53,7 @@ tr:last-child td { border-bottom: 0; }
 .grid { stroke: #1a2a3d; stroke-width: 1; }
 .axis { fill: #7f92a6; font-size: 11px; font-variant-numeric: tabular-nums; }
 .crosshair { stroke: #4a6481; stroke-width: 1; stroke-dasharray: 3 3; }
-.tooltip { position: absolute; top: 8px; transform: translateX(-50%); display: grid; gap: 2px; min-width: 150px; border: 1px solid #2a3e56; border-radius: 8px; background: #0b1624; padding: 8px 10px; font-size: 11px; color: #9aabbd; pointer-events: none; box-shadow: 0 8px 24px rgba(0,0,0,.35); }
+.tooltip { position: absolute; top: 8px; display: grid; gap: 2px; min-width: 150px; border: 1px solid #2a3e56; border-radius: 8px; background: #0b1624; padding: 8px 10px; font-size: 11px; color: #9aabbd; pointer-events: none; box-shadow: 0 8px 24px rgba(0,0,0,.35); }
 .tooltip strong { color: #e6eef7; font-size: 13px; font-variant-numeric: tabular-nums; }
 .tip-pb { color: #f4a37a; font-weight: 600; }
 .empty { color: #7f92a6; font-size: 13px; padding: 12px 0; }

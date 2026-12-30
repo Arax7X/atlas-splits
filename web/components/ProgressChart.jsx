@@ -73,7 +73,11 @@ export default function ProgressChart({ points }) {
           <rect x={PAD.left} y={0} width={W - PAD.left - PAD.right} height={H} fill="transparent" onMouseMove={onMove} onMouseLeave={() => setHover(null)} data-testid="chart-hit" />
         </svg>
         {hover && (
-          <div className="tooltip" role="status" style={{ left: `${(x(hover.n) / W) * 100}%` }}>
+          <div
+            className="tooltip"
+            role="status"
+            // Shifted by the same share as its position, so it stays inside the card at both ends.
+            style={{ left: `${(x(hover.n) / W) * 100}%`, transform: `translateX(-${((x(hover.n) / W) * 100).toFixed(1)}%)` }}>
             <strong>{formatTime(hover.time)}</strong>
             <span>Run {hover.n} · attempt #{hover.id}</span>
             {hover.started && <span>{hover.started.slice(0, 10)}</span>}

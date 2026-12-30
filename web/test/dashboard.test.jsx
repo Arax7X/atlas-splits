@@ -55,6 +55,18 @@ describe("Dashboard", () => {
     expect(screen.queryByRole("status")).toBeNull();
   });
 
+  it("keeps the tooltip inside the chart at both ends", () => {
+    setup();
+    const hit = screen.getByTestId("chart-hit");
+    hit.getBoundingClientRect = () => ({ left: 0, width: 720, top: 0, height: 260 });
+    for (const clientX of [64, 700]) {
+      fireEvent.mouseMove(hit, { clientX, clientY: 100 });
+      const { left, transform } = screen.getByRole("status").style;
+      // The share moved back equals the share along the chart.
+      expect(parseFloat(transform.match(/-([\d.]+)%/)[1])).toBeCloseTo(parseFloat(left), 1);
+    }
+  });
+
   it("filters the attempts view", async () => {
     const { user } = setup();
     await user.click(screen.getByRole("button", { name: "Attempts" }));
