@@ -150,7 +150,7 @@ export default function Dashboard({ categories }) {
       </aside>
       <section className="content">
         <header>
-          <div><p>{category.game}</p><h1>{category.category}</h1></div>
+          <div><p>{category.game}{category.timing === "game" ? " · Game Time" : ""}</p><h1>{category.category}</h1></div>
           <button onClick={() => download(fileName, toCsv(category))}>Export CSV</button>
         </header>
         {view === "overview" && <Overview category={category} summary={summary} points={points} />}

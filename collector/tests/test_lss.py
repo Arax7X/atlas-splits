@@ -43,6 +43,45 @@ SMALL = """<?xml version="1.0" encoding="UTF-8"?>
 """
 
 
+class GameTime(unittest.TestCase):
+    LOADS = """<Run><GameName>G</GameName><CategoryName>C</CategoryName>
+  <AttemptHistory>
+    <Attempt id="1"><RealTime>00:02:00</RealTime><GameTime>00:01:40</GameTime></Attempt>
+    <Attempt id="2"><RealTime>00:01:30</RealTime></Attempt>
+    <Attempt id="3" />
+  </AttemptHistory>
+  <Segments><Segment><Name>A</Name>
+    <BestSegmentTime><RealTime>00:01:30</RealTime><GameTime>00:01:35</GameTime></BestSegmentTime>
+    <SegmentHistory>
+      <Time id="1"><RealTime>00:02:00</RealTime><GameTime>00:01:40</GameTime></Time>
+      <Time id="2"><RealTime>00:01:30</RealTime></Time>
+    </SegmentHistory>
+  </Segment></Segments>
+</Run>"""
+
+    def test_reads_game_time_and_leaves_out_runs_without_it(self):
+        cat = parse_lss(self.LOADS, game_time=True)
+        self.assertEqual([(a.id, a.time, a.segments) for a in cat.attempts], [(1, 100, [100]), (3, None, [])])
+        self.assertEqual(cat.golds, [95])
+        self.assertEqual(cat.to_dict()["timing"], "game")
+
+    def test_real_time_stays_the_default(self):
+        cat = parse_lss(self.LOADS)
+        self.assertEqual([a.time for a in cat.attempts], [120, 90, None])
+        self.assertNotIn("timing", cat.to_dict())
+
+    def test_a_file_without_game_time_says_so(self):
+        with self.assertRaisesRegex(LssError, "no Game Time"):
+            parse_lss(SMALL, game_time=True)
+
+    def test_command_line_option(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source, data = Path(tmp) / "g.lss", Path(tmp) / "runs.json"
+            source.write_text(self.LOADS, encoding="utf-8")
+            self.assertEqual(collect.main(["--data", str(data), "import", "--game-time", str(source)]), 0)
+            self.assertEqual(json.loads(data.read_text(encoding="utf-8"))[0]["attempts"][0]["time"], 100)
+
+
 class SubsplitNames(unittest.TestCase):
     def test_markers_are_not_part_of_the_name(self):
         text = SMALL.replace("<Name>Start &amp; Woods</Name>", "<Name>-Woods</Name>").replace(

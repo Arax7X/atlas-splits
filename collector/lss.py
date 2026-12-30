@@ -42,10 +42,14 @@ def _iso(value: str | None) -> str | None:
     return f"{year}-{month}-{day}T{hh}:{mm}:{ss}Z"
 
 
-def _real_time(node: ET.Element | None) -> float | None:
+def _time_of(node: ET.Element | None, timing: str) -> float | None:
     if node is None:
         return None
-    return parse_time(node.findtext("RealTime"))
+    return parse_time(node.findtext(timing))
+
+
+def _real_time_only(node: ET.Element) -> bool:
+    return bool((node.findtext("RealTime") or "").strip()) and not (node.findtext("GameTime") or "").strip()
 
 
 @dataclass
@@ -77,6 +81,7 @@ class Category:
     attempts: list[Attempt]
     # LiveSplit's own best time for each segment, where the file has one.
     golds: list[float | None] = field(default_factory=list)
+    game_time: bool = False
 
     @property
     def key(self) -> str:
@@ -91,6 +96,8 @@ class Category:
         }
         if any(g is not None for g in self.golds):
             data["golds"] = self.golds
+        if self.game_time:
+            data["timing"] = "game"
         return data
 
 
@@ -103,8 +110,12 @@ def segment_name(text: str, number: int) -> str:
     return _SUBSPLIT.sub("", name).strip() or name or f"Segment {number}"
 
 
-def parse_lss(source: str | bytes | Path) -> Category:
-    """Parse the text (or path) of a .lss file."""
+def parse_lss(source: str | bytes | Path, game_time: bool = False) -> Category:
+    """Parse the text (or path) of a .lss file.
+
+    With game_time, read LiveSplit's Game Time (loads removed) instead of Real Time.
+    """
+    timing = "GameTime" if game_time else "RealTime"
     if isinstance(source, Path):
         source = source.read_bytes()
     try:
@@ -123,6 +134,8 @@ def parse_lss(source: str | bytes | Path) -> Category:
 
     # Segment durations per attempt id, from each segment's history.
     history: list[dict[int, float | None]] = []
+    # Attempts timed without Game Time, say with the load remover off, cannot be compared.
+    untimed: set[int] = set()
     for seg in segment_nodes:
         times: dict[int, float | None] = {}
         for t in seg.findall("./SegmentHistory/Time"):
@@ -132,7 +145,9 @@ def parse_lss(source: str | bytes | Path) -> Category:
                 continue
             if attempt_id <= 0:  # LiveSplit uses ids <= 0 for imported or reset history
                 continue
-            times[attempt_id] = _real_time(t)
+            times[attempt_id] = _time_of(t, timing)
+            if game_time and _real_time_only(t):
+                untimed.add(attempt_id)
         history.append(times)
 
     attempts = []
@@ -141,7 +156,10 @@ def parse_lss(source: str | bytes | Path) -> Category:
             attempt_id = int(node.get("id", ""))
         except ValueError:
             continue
-        total = _real_time(node)
+        total = _time_of(node, timing)
+        # A finished run needs its own final time; a reset needs its segment times.
+        if game_time and total is None and (_real_time_only(node) or attempt_id in untimed):
+            continue
         segs = [h.get(attempt_id) for h in history]
         # A reset attempt only reached the segments it has times for; trim trailing gaps.
         while segs and segs[-1] is None and total is None:
@@ -150,8 +168,10 @@ def parse_lss(source: str | bytes | Path) -> Category:
 
     attempts.sort(key=lambda a: a.id)
     # These survive a cleared history, so they can be better than any time left in it.
-    golds = [_real_time(s.find("BestSegmentTime")) for s in segment_nodes]
-    return Category(game, category, names, attempts, golds)
+    golds = [_time_of(s.find("BestSegmentTime"), timing) for s in segment_nodes]
+    if game_time and all(t is None for t in golds) and all(t is None for h in history for t in h.values()) and all(a.time is None for a in attempts):
+        raise LssError("The file has no Game Time. Import it without --game-time.")
+    return Category(game, category, names, attempts, golds, game_time)
 
 
 def merge(existing: list[dict], new: Category) -> list[dict]:

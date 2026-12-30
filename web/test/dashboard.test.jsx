@@ -76,6 +76,11 @@ describe("Dashboard", () => {
     expect(screen.getAllByRole("row").slice(1).map((r) => r.firstChild.textContent)).toEqual(["Only"]);
   });
 
+  it("says when the times are Game Time", () => {
+    setup([{ ...anyPct, timing: "game" }]);
+    expect(screen.getByText("Test Game · Game Time")).toBeTruthy();
+  });
+
   it("filters the attempts view", async () => {
     const { user } = setup();
     await user.click(screen.getByRole("button", { name: "Attempts" }));

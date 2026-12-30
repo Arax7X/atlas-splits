@@ -24,6 +24,8 @@ npm install --prefix web
 npm run dev                                                        # http://localhost:3000
 ```
 
+If your game removes load times, add `--game-time` to `import` to use LiveSplit's Game Time instead of Real Time. Runs recorded without Game Time are left out.
+
 Importing the same game and category again replaces it, so re-import after each session. The importer reads only the file you give it and uses no extra Python packages. Your data is stored in `data/runs.json`.
 
 To publish your own dashboard, fork the repo, import your splits, push, and turn on GitHub Pages (Settings → Pages → Source: GitHub Actions).

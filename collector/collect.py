@@ -61,7 +61,7 @@ def cmd_import(args: argparse.Namespace) -> int:
     failed = 0
     for file in args.files:
         try:
-            category = parse_lss(Path(file))
+            category = parse_lss(Path(file), game_time=args.game_time)
         except (OSError, LssError) as error:
             print(f"✗ {file}: {error}", file=sys.stderr)
             failed += 1
@@ -117,6 +117,8 @@ def main(argv: list[str] | None = None) -> int:
     sub = parser.add_subparsers(dest="command", required=True)
     p_import = sub.add_parser("import", help="import one or more .lss files")
     p_import.add_argument("files", nargs="+")
+    p_import.add_argument("--game-time", action="store_true",
+                          help="use Game Time (loads removed) instead of Real Time")
     p_import.set_defaults(func=cmd_import)
     p_list = sub.add_parser("list", help="show what's in the data file")
     p_list.set_defaults(func=cmd_list)
