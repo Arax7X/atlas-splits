@@ -107,7 +107,8 @@ def cmd_export(args: argparse.Namespace) -> int:
     writer.writerow(["game", "category", "attempt", "finished", "seconds"])
     for c in load(args.data):
         for number, a in enumerate(c["attempts"], 1):
-            writer.writerow([plain(c["game"]), plain(c["category"]), number, a["finished"], a["time"]])
+            # LiveSplit's own attempt number, as the dashboard shows it.
+            writer.writerow([plain(c["game"]), plain(c["category"]), a.get("id", number), a["finished"], a["time"]])
     return 0
 
 

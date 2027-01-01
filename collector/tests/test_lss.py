@@ -235,6 +235,19 @@ class WrongShape(unittest.TestCase):
                     collect.main(["--data", str(data), "list"])
                 self.assertIn("runs.json", str(raised.exception))
 
+class ExportNumbers(unittest.TestCase):
+    def test_keeps_the_attempt_numbers_the_dashboard_shows(self):
+        import contextlib
+        import io
+
+        with tempfile.TemporaryDirectory() as folder:
+            data = Path(folder) / "runs.json"
+            data.write_text('[{"game":"g","category":"c","attempts":[{"id":57,"finished":false,"time":null}]}]')
+            with contextlib.redirect_stdout(io.StringIO()) as out:
+                collect.main(["--data", str(data), "export"])
+        self.assertEqual(out.getvalue().splitlines()[1], "g,c,57,False,")
+
+
 class Formulas(unittest.TestCase):
     def test_names_are_defused(self):
         self.assertEqual(collect.plain('=HYPERLINK("x")'), '\'=HYPERLINK("x")')
