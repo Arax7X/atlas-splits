@@ -218,3 +218,24 @@ describe("long run times", () => {
     expect(Number(label.getAttribute("x"))).toBeGreaterThan(100);
   });
 });
+
+describe("the chart and the keyboard", () => {
+  it("steps through the runs with the arrow keys", () => {
+    setup();
+    const chart = screen.getByRole("img", { name: /Finished run times/ });
+    expect(chart.getAttribute("tabindex")).toBe("0");
+    const key = (k) => fireEvent.keyDown(chart, { key: k });
+    const tip = () => screen.queryByRole("status")?.textContent;
+    key("ArrowLeft");
+    expect(tip()).toContain("Run 3");
+    key("ArrowLeft");
+    expect(tip()).toContain("Run 2");
+    key("Home");
+    key("ArrowLeft");
+    expect(tip()).toContain("Run 1");
+    key("End");
+    expect(tip()).toContain("Run 3");
+    fireEvent.blur(chart);
+    expect(tip()).toBeUndefined();
+  });
+});

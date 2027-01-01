@@ -48,6 +48,16 @@ export default function ProgressChart({ points }) {
     setHover(points[Math.min(points.length, Math.max(1, n)) - 1]);
   };
 
+  // The same run details for someone using the keyboard instead of a mouse.
+  const onKey = (e) => {
+    const at = hover ? hover.n : points.length + 1;
+    const to = { ArrowLeft: at - 1, ArrowRight: hover ? at + 1 : 1, Home: 1, End: points.length }[e.key];
+    if (e.key === "Escape") return setHover(null);
+    if (to === undefined) return;
+    e.preventDefault();
+    setHover(points[Math.min(points.length, Math.max(1, to)) - 1]);
+  };
+
   return (
     <figure className="chart">
       <div className="legend">
@@ -55,7 +65,7 @@ export default function ProgressChart({ points }) {
         <span><i style={{ background: BEST }} /> Personal best</span>
       </div>
       <div className="chart-wrap">
-        <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Finished run times over ${points.length} runs, from ${formatTime(points[0].time)} to a best of ${formatTime(last.bestSoFar)}`}>
+        <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Finished run times over ${points.length} runs, from ${formatTime(points[0].time)} to a best of ${formatTime(last.bestSoFar)}. Arrow keys step through the runs.`} tabIndex={0} onKeyDown={onKey} onBlur={() => setHover(null)}>
           {ticks.map((t) => (
             <g key={t}>
               <line x1={left} x2={W - PAD.right} y1={y(t)} y2={y(t)} className="grid" />

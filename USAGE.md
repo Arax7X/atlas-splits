@@ -64,6 +64,8 @@ python3 collector/collect.py remove "Game name" "Any%"
 
 Dates are shown in your own time zone; the CSV keeps LiveSplit's UTC times.
 
+The progress chart also works from the keyboard: Tab to it and use the arrow keys.
+
 The overview shows the spread of the last ten finished runs; lower is steadier.
 
 ## Spreadsheet export
