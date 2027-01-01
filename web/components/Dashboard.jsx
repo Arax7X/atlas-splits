@@ -9,7 +9,9 @@ import { categoryKey, formatTime, progression, segmentStats, summarize, toCsv } 
 const pct = (x) => `${Math.round(x * 100)}%`;
 
 function download(name, text) {
-  const url = URL.createObjectURL(new Blob([text], { type: "text/csv" }));
+  // The mark at the start tells Excel the file is UTF-8. Without it, segment
+  // names outside plain English come out garbled.
+  const url = URL.createObjectURL(new Blob(["\uFEFF", text], { type: "text/csv;charset=utf-8" }));
   const a = document.createElement("a");
   a.href = url;
   a.download = name;

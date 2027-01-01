@@ -239,3 +239,21 @@ describe("the chart and the keyboard", () => {
     expect(tip()).toBeUndefined();
   });
 });
+
+describe("the CSV download in Excel", () => {
+  it("starts with the mark that says it is UTF-8", async () => {
+    const blobs = [];
+    URL.createObjectURL = vi.fn((b) => { blobs.push(b); return "blob:x"; });
+    URL.revokeObjectURL = vi.fn();
+    const click = vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => {});
+    const { user } = setup();
+    await user.click(screen.getByRole("button", { name: "Export CSV" }));
+    const bytes = await new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(new Uint8Array(reader.result));
+      reader.readAsArrayBuffer(blobs[0]);
+    });
+    expect([...bytes.slice(0, 3)]).toEqual([0xef, 0xbb, 0xbf]);
+    click.mockRestore();
+  });
+});
