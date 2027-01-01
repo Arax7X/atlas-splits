@@ -6,7 +6,7 @@ import Day from "./Day.jsx";
 
 const W = 720;
 const H = 260;
-const PAD = { top: 18, right: 20, bottom: 30, left: 64 };
+const PAD = { top: 18, right: 20, bottom: 30 };
 const RUNS = "#338ced";
 const BEST = "#e76624";
 
@@ -31,7 +31,11 @@ export default function ProgressChart({ points }) {
   const yMax = ticks[ticks.length - 1];
   // Close finishes need fractions of a second, or neighbouring labels read the same.
   const decimals = Math.min(3, Math.max(0, -Math.floor(Math.log10(ticks[1] - ticks[0]) + 1e-9)));
-  const x = (n) => PAD.left + ((n - 1) / (points.length - 1)) * (W - PAD.left - PAD.right);
+  // Room for the longest label at the larger type phones use, so that times
+  // with hours or fractions are not cut off at the edge.
+  const longest = Math.max(...ticks.map((t) => formatTime(t, { decimals }).length));
+  const left = Math.max(64, longest * 10.5 + 16);
+  const x = (n) => left + ((n - 1) / (points.length - 1)) * (W - left - PAD.right);
   const y = (t) => PAD.top + (1 - (t - yMin) / (yMax - yMin || 1)) * (H - PAD.top - PAD.bottom);
   const runLine = points.map((p, i) => `${i ? "L" : "M"}${x(p.n).toFixed(1)},${y(p.time).toFixed(1)}`).join(" ");
   const bestLine = points.map((p, i) => (i ? `H${x(p.n).toFixed(1)}V${y(p.bestSoFar).toFixed(1)}` : `M${x(p.n).toFixed(1)},${y(p.bestSoFar).toFixed(1)}`)).join(" ");
@@ -40,7 +44,7 @@ export default function ProgressChart({ points }) {
   const onMove = (e) => {
     const rect = e.currentTarget.getBoundingClientRect();
     const px = ((e.clientX - rect.left) / rect.width) * W;
-    const n = Math.round(((px - PAD.left) / (W - PAD.left - PAD.right)) * (points.length - 1)) + 1;
+    const n = Math.round(((px - left) / (W - left - PAD.right)) * (points.length - 1)) + 1;
     setHover(points[Math.min(points.length, Math.max(1, n)) - 1]);
   };
 
@@ -54,11 +58,11 @@ export default function ProgressChart({ points }) {
         <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Finished run times over ${points.length} runs, from ${formatTime(points[0].time)} to a best of ${formatTime(last.bestSoFar)}`}>
           {ticks.map((t) => (
             <g key={t}>
-              <line x1={PAD.left} x2={W - PAD.right} y1={y(t)} y2={y(t)} className="grid" />
-              <text x={PAD.left - 10} y={y(t) + 4} textAnchor="end" className="axis">{formatTime(t, { decimals })}</text>
+              <line x1={left} x2={W - PAD.right} y1={y(t)} y2={y(t)} className="grid" />
+              <text x={left - 10} y={y(t) + 4} textAnchor="end" className="axis">{formatTime(t, { decimals })}</text>
             </g>
           ))}
-          <text x={PAD.left} y={H - 8} className="axis">Run 1</text>
+          <text x={left} y={H - 8} className="axis">Run 1</text>
           <text x={W - PAD.right} y={H - 8} textAnchor="end" className="axis">Run {points.length}</text>
           <path d={runLine} fill="none" stroke={RUNS} strokeWidth="2" strokeLinejoin="round" />
           <path d={bestLine} fill="none" stroke={BEST} strokeWidth="2" />
@@ -71,7 +75,7 @@ export default function ProgressChart({ points }) {
               <circle cx={x(hover.n)} cy={y(hover.time)} r="5" fill={RUNS} stroke="#0d1a29" strokeWidth="2" />
             </g>
           )}
-          <rect x={PAD.left} y={0} width={W - PAD.left - PAD.right} height={H} fill="transparent" onMouseMove={onMove} onMouseLeave={() => setHover(null)} data-testid="chart-hit" />
+          <rect x={left} y={0} width={W - left - PAD.right} height={H} fill="transparent" onMouseMove={onMove} onMouseLeave={() => setHover(null)} data-testid="chart-hit" />
         </svg>
         {hover && (
           <div

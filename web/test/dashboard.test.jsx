@@ -206,3 +206,15 @@ describe("dates", () => {
     }
   });
 });
+
+describe("long run times", () => {
+  it("leaves room for labels with hours and fractions", () => {
+    setup([{ ...anyPct, attempts: [
+      { id: 1, started: null, finished: true, time: 93600.4, segments: [] },
+      { id: 2, started: null, finished: true, time: 93600.1, segments: [] },
+    ] }]);
+    const label = [...document.querySelectorAll("svg text.axis")].find((t) => t.textContent.startsWith("26:00:00."));
+    // Ten characters at the phone size of 19px are a little over 100 wide.
+    expect(Number(label.getAttribute("x"))).toBeGreaterThan(100);
+  });
+});
