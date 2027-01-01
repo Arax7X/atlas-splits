@@ -56,6 +56,15 @@ def fmt(seconds: float | None) -> str:
     return f"{h}:{m:02d}:{s:05.2f}" if h else f"{m}:{s:05.2f}"
 
 
+def mark(symbol: str, plain: str) -> str:
+    """The symbol where the output can hold it; redirected output on Windows often cannot."""
+    try:
+        symbol.encode(sys.stdout.encoding or "ascii")
+    except (UnicodeEncodeError, LookupError):
+        return plain
+    return symbol
+
+
 def cmd_import(args: argparse.Namespace) -> int:
     data = load(args.data)
     failed = 0
@@ -69,7 +78,7 @@ def cmd_import(args: argparse.Namespace) -> int:
         data = merge(data, category)
         finished = [a for a in category.attempts if a.finished]
         best = min((a.time for a in finished), default=None)
-        print(f"✓ {category.key}: {len(category.attempts)} attempts, {len(finished)} finished, best {fmt(best)}")
+        print(f"{mark('✓', 'ok')} {category.key}: {len(category.attempts)} attempts, {len(finished)} finished, best {fmt(best)}")
     if len(args.files) > failed:
         save(args.data, data)
     return 1 if failed else 0
@@ -130,6 +139,9 @@ def main(argv: list[str] | None = None) -> int:
     p_remove.add_argument("category")
     p_remove.set_defaults(func=cmd_remove)
     args = parser.parse_args(argv)
+    # Game names can hold letters that the output cannot.
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(errors="backslashreplace")
     return args.func(args)
 
 
