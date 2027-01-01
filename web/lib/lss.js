@@ -10,6 +10,8 @@ export function parseTime(text) {
   if (!match) throw new Error(`Unrecognised time: ${value}`);
   const [, sign, days, hours, minutes, seconds] = match;
   const total = Number(days ?? 0) * 86400 + Number(hours) * 3600 + Number(minutes) * 60 + Number(seconds);
+  // The same files collector/lss.py refuses; such a time would be saved as null.
+  if (!Number.isFinite(total)) throw new Error(`Time is too large: ${value.slice(0, 40)}`);
   return Math.round((sign ? -total : total) * 1000) / 1000;
 }
 
