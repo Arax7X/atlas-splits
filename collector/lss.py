@@ -27,7 +27,13 @@ def parse_time(text: str | None) -> float | None:
     if not match:
         raise LssError(f"Unrecognised time: {text!r}")
     sign, days, hours, minutes, seconds = match.groups()
-    total = int(days or 0) * 86400 + int(hours) * 3600 + int(minutes) * 60 + float(seconds)
+    try:
+        total = float(int(days or 0) * 86400 + int(hours) * 3600 + int(minutes) * 60) + float(seconds)
+    except (ValueError, OverflowError):
+        total = float("inf")
+    # A number too long to be a time would otherwise crash, or be saved as invalid JSON.
+    if total == float("inf"):
+        raise LssError(f"Time is too large: {text[:40]!r}")
     return round(-total if sign else total, 3)
 
 
