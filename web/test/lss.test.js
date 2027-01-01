@@ -44,6 +44,7 @@ describe("reading .lss files in the browser", () => {
     expect(() => parseLss(run("<Segments/>"))).toThrow("no segments");
     expect(() => parseLss(run("<Segments><Segment><Name>A</Name></Segment></Segments>"), { gameTime: true })).toThrow("no Game Time");
     expect(() => parseTime("soon")).toThrow("Unrecognised time");
+    expect(() => parseTime(`${"9".repeat(400)}:00:00`)).toThrow("too large");
     expect(parseTime("1.02:00:00")).toBe(93600);
   });
 });
