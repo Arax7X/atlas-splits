@@ -192,3 +192,17 @@ describe("opening a .lss file in the page", () => {
     expect(await screen.findByRole("heading", { level: 1, name: "Any%" })).toBeTruthy();
   });
 });
+
+describe("dates", () => {
+  it("shows the day the run happened in the reader's time zone", () => {
+    const zone = process.env.TZ;
+    process.env.TZ = "America/Los_Angeles";
+    try {
+      setup([{ ...anyPct, attempts: [{ id: 1, started: "2026-12-02T03:00:00Z", finished: true, time: 100, segments: [30, 40, 30] }] }]);
+      expect(screen.getAllByRole("row")[1].textContent).toContain("2026-12-01");
+    } finally {
+      if (zone === undefined) delete process.env.TZ;
+      else process.env.TZ = zone;
+    }
+  });
+});

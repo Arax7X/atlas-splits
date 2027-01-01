@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import ProgressChart from "./ProgressChart.jsx";
+import Day from "./Day.jsx";
 import { parseLss } from "../lib/lss.js";
 import { categoryKey, formatTime, progression, segmentStats, summarize, toCsv } from "../lib/stats.js";
 
@@ -57,7 +58,7 @@ function AttemptTable({ category, attempts, pb }) {
         {attempts.map((a) => (
           <tr key={a.id}>
             <td><span className="match-id">#{a.id}</span></td>
-            <td>{a.started ? a.started.slice(0, 10) : "—"}</td>
+            <td>{a.started ? <Day at={a.started} /> : "—"}</td>
             <td>
               {a.finished
                 ? <span className={a.time === pb ? "pill pb" : "pill clean"}>{a.time === pb ? "PB" : "Finished"}</span>

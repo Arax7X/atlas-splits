@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { formatTime } from "../lib/stats.js";
+import Day from "./Day.jsx";
 
 const W = 720;
 const H = 260;
@@ -80,7 +81,7 @@ export default function ProgressChart({ points }) {
             style={{ left: `${(x(hover.n) / W) * 100}%`, transform: `translateX(-${((x(hover.n) / W) * 100).toFixed(1)}%)` }}>
             <strong>{formatTime(hover.time)}</strong>
             <span>Run {hover.n} · attempt #{hover.id}</span>
-            {hover.started && <span>{hover.started.slice(0, 10)}</span>}
+            {hover.started && <span><Day at={hover.started} /></span>}
             {hover.isPb && <span className="tip-pb">New personal best</span>}
           </div>
         )}
